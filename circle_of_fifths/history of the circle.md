@@ -25,7 +25,7 @@ Nikolay Diletsky wrote the Grammatika musikiyskogo peniya, A Grammar of Musical 
 
 ## 1713 to 1739 · Mattheson
 
-Johann Mattheson catalogued the Affekten, the emotional character of each key. To him a key wasn't just a set of notes. It had a temperament of its own, and he wrote it down key by key.
+Johann Mattheson catalogued the Affekten, the emotional character of each key. To him a key wasn't just a set of notes. It had a mood of its own, and he wrote it down key by key.
 
 ## 1728 · Heinichen
 
