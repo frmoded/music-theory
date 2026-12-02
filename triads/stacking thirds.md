@@ -18,7 +18,7 @@ scale: major
 show: piano, staff
 ```
 
-Chose C major and its 1st note: you get C, E, G.
+Choose C major and its 1st note, and you get C, E, G.
 
 ```forge-scale
 mode: triad
@@ -28,7 +28,7 @@ degree: 1
 show: piano, staff
 ```
 
-Chose C major and its 2nd note: you get D, F, A.
+Choose C major and its 2nd note, and you get D, F, A.
 
 ```forge-scale
 mode: triad
