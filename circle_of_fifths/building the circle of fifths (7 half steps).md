@@ -30,7 +30,7 @@ How do you find it? Start on C and go down three half steps: B, B♭, A. A minor
 
 ```html-embed
 circle_of_fifths/resources/html/circle_exercise_inner_ring.html
-577
+604
 ```
 
 ## Count the sharps and flats
