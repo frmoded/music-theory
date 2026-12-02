@@ -20,9 +20,9 @@ Now the listening task. Three rounds, no peeking until you've said your answer o
 
 1. Press Run on [[build_triad]] with `tonic="C4"` and `quality="major"`, then `"minor"`. Go back and forth until you can hear the third drop. Then do `"diminished"` and `"augmented"` and hear the frame go wrong in two different directions.
 2. Press Run on [[chord_progression]] with `key_name="C"`, `mode_name="major"` and `progression=["I", "vi", "IV", "V"]`. For each of the four chords, say major or minor.
-3. Same note, `progression=["ii", "V", "I"]`. Three chords, same question.
+3. Run it again with `progression=["ii", "V", "I"]`. Three chords, same question.
 
-Answers: round 2 is major, minor, major, major. Round 3 is minor, major, major. Got them? You just heard the [[triads of a key]] pattern doing real work, the progression in round 2 alone has carried a frankly embarrassing number of pop songs.
+Answers: round 2 is major, minor, major, major. Round 3 is minor, major, major. Got them? You just heard the [[triads of a key]] pattern doing real work. The progression in round 2 alone has carried a frankly embarrassing number of pop songs.
 
 Missed one? Don't sweat it. Run it again and sing the middle note of each chord. If you can sing it, you can hear it.
 
