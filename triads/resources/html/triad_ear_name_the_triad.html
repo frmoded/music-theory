@@ -50,6 +50,8 @@
     .key.black rect { fill: #111111; stroke: #6E6E6E; }
     .key.tonic rect { fill: #F8C54B; stroke: #111111; }
     .key.right rect { fill: #7FC79F; stroke: #2E8B57; }
+    body .fig-cap .t { color: var(--ink); }          /* the caption's own colours are fixed (it comes after this style): `body` makes these win, as the circle gadgets' dark.css does */
+    body .fig-cap .l { color: var(--muted); }
   }
 </style>
 </head>
