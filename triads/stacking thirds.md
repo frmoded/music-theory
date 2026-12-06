@@ -12,6 +12,7 @@ scale: major
 degree: 1
 show: piano, staff, guitar, mandolin, lute
 controls: tonic, scale, instrument
+numerals: no
 ```
 
 Try it: pick a note, pick a kind of scale, pick an instrument. The staff shows the scale and the triad it hands you; the instrument shows the same three notes. Change the note and the triad follows.
