@@ -1,0 +1,53 @@
+---
+description: "Tell major, minor, diminished and augmented triads apart by the sizes of their two stacked thirds."
+---
+These are the four things two stacked thirds can make. A major key only ever hands you three of them.
+
+Thirds come in two sizes, and that's the whole secret. A **major third** is 4 half steps: C up to E. A **minor third** is 3: C up to E♭. A triad is two thirds stacked, so you get two slots and two sizes. Four combinations. That's the entire menu.
+
+- **Major**: a major third, then a minor third. 4 + 3. C, E, G.
+- **Minor**: a minor third, then a major third. 3 + 4. C, E♭, G.
+- **Diminished**: two minor thirds. 3 + 3. C, E♭, G♭.
+- **Augmented**: two major thirds. 4 + 4. C, E, G♯.
+
+So where does augmented come from? Not from a major scale. Harmonic minor has one, and so does ascending melodic minor, on the 3rd note: in A harmonic minor (A B C D E F G♯), start counting on the 3rd note and you get C, E, G♯, a major third and then another major third. Try it in the widget of [[where do we start counting (roman numerals)_bu]]: Note A, Scale Harmonic minor, start counting at the 3rd note.
+
+Now look at the outside edge, root to fifth. Major and minor both add up to 7 half steps: a perfect fifth, the sturdy frame. Diminished squeezes the frame to 6. Augmented stretches it to 8. So the fifth is the frame and the third is the mood. Major and minor share the frame and differ by one note, E against E♭, a single half step. That one half step is the difference between a wedding and a funeral, give or take.
+
+Try it: switch the quality and watch which notes move. The root never does.
+
+```forge-scale
+mode: chord
+chord: major
+tonic: C
+show: piano, staff, guitar
+```
+
+Then press Run on [[build_triad]] with `tonic="C4"` and walk `quality` through `"major"`, `"minor"`, `"diminished"` and `"augmented"`. Listen to the frame wobble on the last two.
+
+A spelling rule, because sloppy spelling is how people get lost. A triad always uses every other letter: root, skip one, third, skip one, fifth. C diminished is C, E♭, G♭, never C, D♯, F♯. On the piano those are the same keys. On paper, only one of them is a triad. Keep the letters skipping and the names take care of themselves.
+
+Why the names? Major and minor come from the size of the third. Diminished and augmented come from the fifth: it's been shrunk or stretched from perfect. The short reference version is [[chord_quality]].
+
+Your turn: build a triad, one third at a time.
+
+```html-embed
+triads/resources/html/triad_build_a_triad.html
+467
+```
+
+<div style="
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:#666666;
+  border-top:1px solid #F2F2EC;
+  padding:6px 2px;
+  margin:10px 0;
+">
+<span>&larr; <a class="internal-link" data-href="triads of a key_bu" href="triads of a key_bu" style="color:#1963D1;">triads of a key</a></span>
+<span>&uarr; <a class="internal-link" data-href="Triads_bu" href="Triads_bu" style="color:#1963D1;">Triads</a></span>
+<span><a class="internal-link" data-href="names and numbers_bu" href="names and numbers_bu" style="color:#1963D1;">names and numbers</a> &rarr;</span>
+</div>
