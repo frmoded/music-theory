@@ -29,7 +29,7 @@ One thing doesn't matter: where the notes sit. Spread them across the keyboard, 
 
 Not sure what makes a third a third? [[thirds and fifths]] counts it out.
 
-Next: [[where do we start counting]]. Same key, one more choice.
+Next: [[where do we start counting (roman numerals)]]. Same key, one more choice.
 
 <div style="
   display:flex;
@@ -43,5 +43,5 @@ Next: [[where do we start counting]]. Same key, one more choice.
   margin:10px 0;
 ">
 <span>&uarr; <a class="internal-link" data-href="Triads" href="Triads" style="color:#1963D1;">Triads</a></span>
-<span><a class="internal-link" data-href="where do we start counting" href="where do we start counting" style="color:#1963D1;">where do we start counting</a> &rarr;</span>
+<span><a class="internal-link" data-href="where do we start counting (roman numerals)" href="where do we start counting (roman numerals)" style="color:#1963D1;">where do we start counting (roman numerals)</a> &rarr;</span>
 </div>
