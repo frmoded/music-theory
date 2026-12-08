@@ -15,13 +15,12 @@ Inside one job the chords are roughly interchangeable. V and vii° both pull hom
 
 Play the plot. Press Run on [[chord_progression]] with `key_name="C"`, `mode_name="major"` and `progression=["I", "IV", "V", "I"]`: home, leaving, pull, home. Then `["I", "ii", "V", "I"]`: same shape, a different leaving chord. Then `["I", "vi", "IV", "V"]`: home, home's stand-in, leaving, and it stops on the pull. Feel it hang there?
 
-Try it: click the chords in the row under the keyboard and sort them by job as you go.
-
 ```forge-scale
 mode: free
 tonic: C
 scale: major
 show: piano, staff, diatonic
+caption: Try it: switch the tonic and watch the seven chords change; the three jobs stay put.
 ```
 
 The reference versions are [[harmonic_function]] and [[diatonic_chord]].
