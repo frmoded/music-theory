@@ -1,7 +1,7 @@
 ---
 description: "See why twelve jumps of seven half steps close into a ring back at C, why we call it the circle of fifths, and where the sharp keys hand off to the flat keys."
 ---
-Pick any note. Jump up seven half steps: seven keys on the piano, black ones too. From C you land on G. From G you land on D. That jump is the whole idea, and the circle of fifths should really be called the **circle of seven half steps**. The name stuck anyway. More on why in a minute.
+Pick any note. Jump up seven half steps: seven keys on the piano, black ones too. From C you land on G. From G you land on D. That jump is the whole idea, and the circle of fifths should really be called the circle of seven half steps. The name stuck anyway. More on why in a minute.
 
 ![[circle_of_fifths/resources/images/fifths_on_a_line.svg]]
 
