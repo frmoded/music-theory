@@ -40,7 +40,7 @@ Three of those numerals get top billing: I, IV and V, the **primary chords**. Tw
 
 First, between them they cover the whole scale. C E G, plus F A C, plus G B D: that's C D E F G A B. Seven notes, three chords, nothing left over. Hand somebody those three and they can play a lot of songs.
 
-Second, look at the wheel. In [[using the circle of fifths]] the I sits between its IV and its V: F, C, G, side by side. Home, and one step either way. The keys that share the most notes with C are the ones whose triads back it up best. [[which keys are close]] shows why neighbours get along.
+Second, look at the wheel. In [[using the circle of fifths]] the I sits between its IV and its V: F, C, G, side by side. Home, and one step either way. The keys that share the most notes with C are the ones whose triads back it up best.
 
 Try it: tap C on the wheel and find its two neighbours. Those are its IV and V.
 
