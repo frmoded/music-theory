@@ -60,6 +60,8 @@ triads/resources/html/triad_build_the_triads_of_a_key.html
 426
 ```
 
+Next chapter: [[Chord progressions]].
+
 <div style="
   display:flex;
   justify-content:space-between;
@@ -73,4 +75,5 @@ triads/resources/html/triad_build_the_triads_of_a_key.html
 ">
 <span>&larr; <a class="internal-link" data-href="hearing triads" href="hearing triads" style="color:#1963D1;">hearing triads</a></span>
 <span>&uarr; <a class="internal-link" data-href="Triads" href="Triads" style="color:#1963D1;">Triads</a></span>
+<span><a class="internal-link" data-href="Chord progressions" href="Chord progressions" style="color:#1963D1;">Chord progressions</a> &rarr;</span>
 </div>
