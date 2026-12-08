@@ -20,7 +20,7 @@ Play all four. Press Run on [[chord_progression]] with `key_name="C"`, `mode_nam
 - `["I", "IV", "V"]`: half. Don't add the I. Sit in it.
 - `["I", "IV", "V", "vi"]`: deceptive.
 
-Listen to the last two chords. That's where the whole story is. The first three runs open the same way, and still you'll hear a full stop, a comma and a swerve.
+Listen to the last two chords. That's where the whole story is. The authentic, half and deceptive runs all open I IV V; the only difference is where they land: on I, stopped on V, or on vi.
 
 The reference version is [[cadence]].
 
