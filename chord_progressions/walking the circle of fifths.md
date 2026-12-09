@@ -14,7 +14,7 @@ circle_of_fifths/resources/html/circle_of_fifths.html
 746
 ```
 
-A **circle progression** walks the whole way: roots falling by fifths through all seven chords of the [[what a progression is#^def-key|key]]. In C that's I IV vii° iii vi ii V I, roots C F B E A D G C. ^def-circle-progression
+A **circle progression** walks the whole way: roots falling by fifths through all seven chords of the [[building a triad#^def-key|key]]. In C that's I IV vii° iii vi ii V I, roots C F B E A D G C. ^def-circle-progression
 
 Run it: `progression=["I", "IV", "vii°", "iii", "vi", "ii", "V", "I"]`. Every step falls a perfect fifth except one. F down to B is a diminished fifth, a tritone, because C major has no B♭. That's the oddball again, the same B that makes the diminished triad in [[triads in a key]]. On the wheel, F to B is a jump across, not a step.
 
