@@ -18,6 +18,13 @@ A **circle progression** walks the whole way: roots falling by fifths through al
 
 Run it: `progression=["I", "IV", "vii°", "iii", "vi", "ii", "V", "I"]`. Every step falls a perfect fifth except one. F down to B is a diminished fifth, a tritone, because C major has no B♭. That's the oddball again, the same B that makes the diminished triad in [[triads in a key]]. On the wheel, F to B is a jump across, not a step.
 
+Watch the walk instead of picturing it: every root, one arrow at a time, and the one long jump across.
+
+```html-embed
+chord_progressions/resources/html/progression_on_the_wheel.html
+780
+```
+
 Not everything is a walk. I IV V is C, F, G: three neighbours on the wheel, a little patch around home, not a path. I vi IV V is C, A, F, G: the first move is a third, so no path either, but all four live in C's neighbourhood: F, C, G and C's relative minor, A minor.
 
 The wheel walks keys too, not just chords. Go from C to G to D and you've changed key one clockwise step at a time, one new sharp per step. [[using the circle of fifths]] has the rest of the wheel's tricks.
