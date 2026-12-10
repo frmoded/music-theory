@@ -22,7 +22,7 @@ Concept navigation, if you're starting from theory:
 - [[Tuning]] — why twelve pure fifths never close, and the four systems that hide the gap.
 - [[Music instruments]] — how strings and keys turn pitch into something you can touch.
 - [[melody]] — chord tones vs. decoration, motives, phrases.
-- [[chord]] — chords built by stacking thirds: triads, seventh chords, inversions, voicings, chord symbols and Roman numerals, and how chords function together in progressions and cadences.
+- [[chord]] — legacy reference, being replaced chapter by chapter: [[Triads]] and [[Chord progressions]] already cover triads and progressions. Seventh chords, inversions, voicings, slash chords and symbols are still only here.
 - [[voice leading]] — how individual voices move from one chord to the next, and figured bass.
 - [[form]] — phrases combining into sections, and the large-scale forms built from them.
 - [[texture]] — how a chord's notes spread across time and register in actual accompaniment.
@@ -51,7 +51,7 @@ music-theory/
 ├── tuning/              # concept: tuning systems and temperaments
 ├── music_instruments/   # the instruments behind the notes
 ├── melody/             # concept: non-chord tones, motives, phrases
-├── chord/              # concept: chords (construction, notation, function)
+├── chord/              # legacy: chords (construction, notation, function), replaced chapter by chapter
 ├── voice_leading/       # concept: voice motion, figured bass
 ├── form/                # concept: phrase relationships, sectional forms
 ├── texture/             # concept: accompanimental textures
