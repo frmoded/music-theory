@@ -82,7 +82,6 @@
   .seg text.name.dim.both { font-size: 10px; }
   .dimlink { fill: none; stroke: var(--accent); stroke-width: 1.5; pointer-events: none; }
   .dimlink.off { display: none; }
-  @media (prefers-color-scheme: dark) { .seg.dim path { fill: #3B2A2E; } .seg.dim.vii path { fill: #7C4753; stroke: var(--ink); } }
 </style>
 </head>
 <body>
@@ -660,6 +659,8 @@
   .seg.empty path { fill: #232323; }
   .seg.minor.empty path { fill: #1F1F1F; }
   .seg.empty.lit path { fill: var(--highlight); }
+  .seg.dim path { fill: #3B2A2E; }   /*dim*/
+  .seg.dim.vii path { fill: #7C4753; stroke: var(--ink); }   /*dim*/
   .wrongbtn { background: #6B272B; }
   .rightbtn { background: #1E5636; }
   .pair { background: #2C2C2C; }
