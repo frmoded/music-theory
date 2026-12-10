@@ -16,6 +16,11 @@ Concept navigation, if you're starting from theory:
 - [[intervals]] — the distance between two pitches: numeric size plus quality.
 - [[rhythm]] — how music organizes time: meter, note values, tuplets.
 - [[scales]] — scales as ordered pitch sequences built from interval patterns; hear one, then build one yourself.
+- [[Circle of fifths]] — the twelve keys on one wheel: build it, use it, and where it came from.
+- [[Triads]] — three stacked notes make a chord: build one from a scale, the four kinds, and the seven triads of a key.
+- [[Chord progressions]] — chords in a row: what a progression is, the three jobs a chord can do, how one ends, and walking the wheel.
+- [[Tuning]] — why twelve pure fifths never close, and the four systems that hide the gap.
+- [[Music instruments]] — how strings and keys turn pitch into something you can touch.
 - [[melody]] — chord tones vs. decoration, motives, phrases.
 - [[chord]] — chords built by stacking thirds: triads, seventh chords, inversions, voicings, chord symbols and Roman numerals, and how chords function together in progressions and cadences.
 - [[voice leading]] — how individual voices move from one chord to the next, and figured bass.
@@ -40,6 +45,11 @@ music-theory/
 ├── intervals/          # concept: interval size and quality
 ├── rhythm/             # concept: meter, note values, tuplets
 ├── scales/             # concept: scales, interval patterns
+├── circle_of_fifths/    # chapter: the wheel of keys, with widgets
+├── triads/              # chapter: building triads, the four kinds, triads in a key
+├── chord_progressions/  # chapter: what a progression is, jobs, endings, the wheel
+├── tuning/              # concept: tuning systems and temperaments
+├── music_instruments/   # the instruments behind the notes
 ├── melody/             # concept: non-chord tones, motives, phrases
 ├── chord/              # concept: chords (construction, notation, function)
 ├── voice_leading/       # concept: voice motion, figured bass
@@ -50,6 +60,8 @@ music-theory/
 ├── jazz/                # concept: jazz harmony and improvisation vocabulary
 ├── modern/              # concept: 20th-century post-tonal practice
 ├── exercises/          # graded theory practice + general widget demos (see [[exercises/Exercises]])
+├── glossary/            # every defined term, linked to its definition
+├── rhythm_data/         # rhythm patterns as data snippets
 ├── percussion/         # percussion notation + fully-worked percussion pieces
 └── slow_burn/
     ├── twelve_bar_blues_progression.md  # I IV I I IV IV I I V IV I V (data)
