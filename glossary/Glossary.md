@@ -5,6 +5,7 @@ Every term defined so far, each linked to the paragraph that defines it; Interva
 
 ## Circle of fifths
 
+- [[Circle of fifths#^def-circle-of-fifths|circle of fifths]] — the twelve keys in a ring, each a fifth above the one before it
 - [[building the circle of fifths (7 half steps)#^def-fifth|fifth]] — a jump of five letter names, usually seven half steps
 
 ## Triads
