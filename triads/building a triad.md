@@ -1,7 +1,7 @@
 ---
 description: "Build a triad straight out of a scale: the 1st, 3rd and 5th notes, then choose which scale degree to start on."
 ---
-Take the C major scale you already know: C D E F G A B. Now get lazy. Pick a note, skip the next one, take the one after, skip again, take again. Start on C and you get C, E, G. That's a **triad**. Three notes, and the chord most Western music runs on. ^def-triad
+Take the C major scale you already know: C D E F G A B. Now get lazy. Pick a note, skip the next one, take the one after, skip again, take again. Start on C and you get C, E, G. That's a **triad**. Three notes stacked in thirds, and the chord most Western music runs on. It is one kind of three-note chord, not all of them: C, D and E sounded together are three notes too, but they aren't stacked in thirds, so that isn't a triad. ^def-triad
 
 Here's the whole method. Choose a note and a kind of scale: here, C and major. That gives you a scale. A triad is its 1st, 3rd and 5th notes. You count notes of the scale, not half steps, not interval names.
 
