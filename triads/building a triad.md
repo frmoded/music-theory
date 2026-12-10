@@ -64,6 +64,6 @@ Next: [[the four kinds of triad]], or what two stacked thirds can make.
   padding:6px 2px;
   margin:10px 0;
 ">
-<span>&uarr; <a class="internal-link" data-href="Triads" href="Triads" style="color:#1963D1;">Triads</a></span>
+<span>&uarr; <a class="internal-link" data-href="Triads - basic chords" href="Triads - basic chords" style="color:#1963D1;">Triads - basic chords</a></span>
 <span><a class="internal-link" data-href="the four kinds of triad" href="the four kinds of triad" style="color:#1963D1;">the four kinds of triad</a> &rarr;</span>
 </div>
