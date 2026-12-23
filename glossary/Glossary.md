@@ -62,7 +62,7 @@ Every term defined so far, each linked to the paragraph that defines it.
 - [[the three jobs of a chord#^def-harmonic-function|harmonic function]] — a chord's job in its key, not its notes
 - [[how a progression ends#^def-plagal-cadence|plagal cadence]] — IV to I, the soft amen ending
 - [[the three jobs of a chord#^def-subdominant|subdominant]] — the job of leaving home: IV and ii
-- [[the three jobs of a chord#^def-tonic|tonic]] — the job of home and rest: I, or vi
+- [[the three jobs of a chord#^def-tonic-chord|tonic chord]] — the job of home and rest: I, or vi
 
 <div style="
   display:flex;
