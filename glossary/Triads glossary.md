@@ -18,3 +18,17 @@ The words of the Triads chapter. Each one points at the paragraph that pins it d
 - [[building a triad#^def-scale-degree|scale degree]] — a note's place in the scale, counted from where you start
 - [[building a triad#^def-third|third]] — the 3rd note of a triad; it sets the mood
 - [[building a triad#^def-triad|triad]] — three notes: a scale's 1st, 3rd and 5th
+
+<div style="
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:#666666;
+  border-top:1px solid #F2F2EC;
+  padding:6px 2px;
+  margin:10px 0;
+">
+<span>&uarr; <a class="internal-link" data-href="Glossary" href="Glossary" style="color:#1963D1;">Glossary</a></span>
+</div>
