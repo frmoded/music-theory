@@ -14,3 +14,17 @@ The words of the Chord progressions chapter. Each one points at the paragraph th
 - [[how a progression ends#^def-plagal-cadence|plagal cadence]] — IV to I, the soft amen ending
 - [[the three jobs of a chord#^def-subdominant|subdominant]] — the job of leaving home: IV and ii
 - [[the three jobs of a chord#^def-tonic-chord|tonic chord]] — the job of home and rest: I, or vi
+
+<div style="
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:#666666;
+  border-top:1px solid #F2F2EC;
+  padding:6px 2px;
+  margin:10px 0;
+">
+<span>&uarr; <a class="internal-link" data-href="Glossary" href="Glossary" style="color:#1963D1;">Glossary</a></span>
+</div>
