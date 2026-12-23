@@ -12,3 +12,17 @@ The words of the Intervals chapter. Each one points at the paragraph that pins i
 - [[interval notation and jargon#^def-tritone|tritone]] — 6 half steps, exactly halfway through the octave
 - [[interval notation and jargon#^def-unison|unison]] — two notes that are the same, 0 half steps apart
 - [[interval notation and jargon#^def-whole-step|whole step]] — two half steps
+
+<div style="
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:#666666;
+  border-top:1px solid #F2F2EC;
+  padding:6px 2px;
+  margin:10px 0;
+">
+<span>&uarr; <a class="internal-link" data-href="Glossary" href="Glossary" style="color:#1963D1;">Glossary</a></span>
+</div>
