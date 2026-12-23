@@ -16,3 +16,17 @@ The words of the Scales chapter. Each one points at the paragraph that pins it d
 - [[modes and minor scales#^def-mode|mode]] — the major scale started on a different note of it: same notes, new home
 - [[scales jargon#^def-tonic|tonic]] — the home note a scale starts and ends on
 - [[scales jargon#^def-whole-and-half-step|whole and half step]] — half step: the next key or fret; whole step: two of them
+
+<div style="
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:#666666;
+  border-top:1px solid #F2F2EC;
+  padding:6px 2px;
+  margin:10px 0;
+">
+<span>&uarr; <a class="internal-link" data-href="Glossary" href="Glossary" style="color:#1963D1;">Glossary</a></span>
+</div>
