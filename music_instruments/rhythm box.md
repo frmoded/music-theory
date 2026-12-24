@@ -27,6 +27,7 @@ That's the whole thing: the rhythm shows up as a Beat Box in place, headed with 
 
 It's a playground, on purpose. Click cells, shove the tempo, change the meter — nothing is saved, ever. The small *not saved* beside the buttons appears as soon as the embed differs from the note and goes again when it matches — after **Reset**, after an "Updated from note" reload, or when you undo your own change; **Reset** is greyed out until there is something to reset. The buttons share one row with the note's name: **Open note** opens the real thing in its own tab, where changes *are* saved; **Score** (music edition) engraves what is on screen right now; **Reset** puts the rhythm back exactly as it is in the note. If the note changes while you're mid-experiment — you edited it in its own tab, restored it with Restore to last commit, ran a `git checkout` — the embed shows the note as it is now and says **Updated from note** for a few seconds: an experiment is only ever a scratch copy, and the note wins. Reset always goes back to the note as it is on disk right now. Start a second embed and the first one shuts up — one groove at a time. The Score button flips back to the grid when you press it again — and Reset does too, since the score would otherwise show what you just threw away. Here's the tresillo, ready to wreck:
 
-```forge-rhythm
-[[rhythm_pattern_tresillo]]
+```html-embed
+music_instruments/resources/html/rhythm_show.html#meter=4/4&tempo=100&kick=x...|..x.|....|x...
+246
 ```
