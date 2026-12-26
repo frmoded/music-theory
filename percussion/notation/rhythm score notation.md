@@ -52,13 +52,13 @@ There's also a rarer value going the *other* way, twice as long as a whole note:
 
 ![[percussion/notation/resources/images/rhythm_note_breve.svg]]
 
-**Rests** are that same ladder, just quiet about it — one gap in this vault's scores: the renderer behind these images takes pitches, not silence, so a rest can't get an honest picture here the way every sounded value above just did.
+**Rests** are that same ladder, just quiet about it: each sounded value has a silent twin of the same length, and the scores above already show them, the half rest after the half note and the rests that fill the bar after the sixteenth.
 
 **Dots and ties** exist to solve one specific gap: a whole note lasts four beats, a half note lasts two, and there's simply no plain notehead for three. A **tie** patches that by linking two notes of the *same* pitch into one longer duration — five quarters' worth of "C," which doesn't fit in one measure, so it has to tie across the bar line to get there:
 
 ![[percussion/notation/resources/images/rhythm_note_tie.svg]]
 
-A **slur** is the trap: it is drawn as *the exact same curved line* as a tie, over or under a group of notes, but it means something completely different — connected, legato phrasing across *different* pitches, not "these two are really one note." Same mark on the page, opposite job, and that's the entire source of the confusion. (No picture for this one: a slur needs two different pitches plus an explicit phrasing mark the renderer doesn't expose.)
+A **slur** is the trap: it is drawn as *the exact same curved line* as a tie, over or under a group of notes, but it means something completely different — connected, legato phrasing across *different* pitches, not "these two are really one note." Same mark on the page, opposite job, and that's the entire source of the confusion. (No picture for this one: the score page here has no slur mark yet.)
 
 A **dot** adds half the note's own value back onto itself — a quarter note plus an eighth, written as one dotted quarter, the standard way to notate three beats' worth of duration without a tie:
 
