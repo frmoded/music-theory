@@ -9,7 +9,7 @@ Plays C to C, a fifth and the old wolf spot in equal temperament: everything a h
 
 > [!example]+ C to C in equal temperament
 > ```html-embed
-> tuning/resources/html/piano_keyboard_equal.html
+> tuning/resources/html/tuning_keyboard.html#tuning=equal&example=scale&locked
 > 392
 > ```
 >
@@ -17,7 +17,7 @@ Plays C to C, a fifth and the old wolf spot in equal temperament: everything a h
 
 > [!example]- A fifth in equal temperament
 > ```html-embed
-> tuning/resources/html/piano_keyboard_equal_bad.html
+> tuning/resources/html/tuning_keyboard.html#tuning=equal&example=fifth&locked
 > 392
 > ```
 >
@@ -25,7 +25,7 @@ Plays C to C, a fifth and the old wolf spot in equal temperament: everything a h
 
 > [!example]- The wolf in equal temperament
 > ```html-embed
-> tuning/resources/html/piano_keyboard_equal_good.html
+> tuning/resources/html/tuning_keyboard.html#tuning=equal&example=wolf&locked
 > 409
 > ```
 >
@@ -37,7 +37,7 @@ Plays C to C, the wolf and a major chord in meantone, the tuning that buys sweet
 
 > [!example]+ C to C in meantone
 > ```html-embed
-> tuning/resources/html/piano_keyboard_meantone.html
+> tuning/resources/html/tuning_keyboard.html#tuning=meantone&example=scale&locked
 > 392
 > ```
 >
@@ -45,7 +45,7 @@ Plays C to C, the wolf and a major chord in meantone, the tuning that buys sweet
 
 > [!example]- The wolf in meantone
 > ```html-embed
-> tuning/resources/html/piano_keyboard_meantone_bad.html
+> tuning/resources/html/tuning_keyboard.html#tuning=meantone&example=wolf&locked
 > 392
 > ```
 >
@@ -53,7 +53,7 @@ Plays C to C, the wolf and a major chord in meantone, the tuning that buys sweet
 
 > [!example]- A major chord in meantone
 > ```html-embed
-> tuning/resources/html/piano_keyboard_meantone_good.html
+> tuning/resources/html/tuning_keyboard.html#tuning=meantone&example=triad&locked
 > 409
 > ```
 >
@@ -65,7 +65,7 @@ Plays C to C, the wolf and a pure fifth in Pythagorean tuning: built from 3:2 an
 
 > [!example]+ C to C in Pythagorean tuning
 > ```html-embed
-> tuning/resources/html/piano_keyboard_pythagorean.html
+> tuning/resources/html/tuning_keyboard.html#tuning=pythagorean&example=scale&locked
 > 392
 > ```
 >
@@ -73,7 +73,7 @@ Plays C to C, the wolf and a pure fifth in Pythagorean tuning: built from 3:2 an
 
 > [!example]- The wolf in Pythagorean tuning
 > ```html-embed
-> tuning/resources/html/piano_keyboard_pythagorean_bad.html
+> tuning/resources/html/tuning_keyboard.html#tuning=pythagorean&example=wolf&locked
 > 392
 > ```
 >
@@ -81,7 +81,7 @@ Plays C to C, the wolf and a pure fifth in Pythagorean tuning: built from 3:2 an
 
 > [!example]- A fifth in Pythagorean tuning
 > ```html-embed
-> tuning/resources/html/piano_keyboard_pythagorean_good.html
+> tuning/resources/html/tuning_keyboard.html#tuning=pythagorean&example=fifth&locked
 > 392
 > ```
 >
@@ -93,7 +93,7 @@ Plays C to C, D to A and E to B in well temperament: every key usable, no two ke
 
 > [!example]+ C to C in well temperament
 > ```html-embed
-> tuning/resources/html/piano_keyboard_well.html
+> tuning/resources/html/tuning_keyboard.html#tuning=well&example=scale&locked
 > 392
 > ```
 >
@@ -101,7 +101,7 @@ Plays C to C, D to A and E to B in well temperament: every key usable, no two ke
 
 > [!example]- D to A in well temperament
 > ```html-embed
-> tuning/resources/html/piano_keyboard_well_bad.html
+> tuning/resources/html/tuning_keyboard.html#tuning=well&example=fifth_d_a&locked
 > 409
 > ```
 >
@@ -109,7 +109,7 @@ Plays C to C, D to A and E to B in well temperament: every key usable, no two ke
 
 > [!example]- E to B in well temperament
 > ```html-embed
-> tuning/resources/html/piano_keyboard_well_good.html
+> tuning/resources/html/tuning_keyboard.html#tuning=well&example=fifth_e_b&locked
 > 409
 > ```
 >
