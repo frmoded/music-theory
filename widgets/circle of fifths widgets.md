@@ -72,8 +72,9 @@ The wheel itself, diminished chords thrown in on the second one; tap roots in tu
 
 > [!example]- The circle of fifths with the diminished chords
 > ```html-embed
-> circle_of_fifths/resources/html/circle_of_fifths_with_diminished.html
+> circle_of_fifths/resources/html/circle_of_fifths.html#ring=diminished
 > 730
+> caption: Click a key, or a diminished chord on the diminished ring: each sits right above the key whose seventh chord it is; Play sounds the scale
 > ```
 >
 > Taught in [[triads and the circle of fifths]].
