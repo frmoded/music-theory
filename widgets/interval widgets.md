@@ -36,7 +36,7 @@ Plays two or three notes, lights one, and makes you find the rest by ear, togeth
 Two keys, one gap: pick a pair and it shows the distance between them, the only thing your ear cares about.
 
 ```html-embed
-music_instruments/resources/html/interval_pair.html
+music_instruments/resources/html/interval_widget.html#tab=explore&locked
 147
 caption: Two notes, and the distance between them
 ```
@@ -71,7 +71,7 @@ Taught in [[what matters is intervals]].
 Click two keys and it counts the gap in whole and half steps; click the same key twice and get zero.
 
 ```html-embed
-music_instruments/resources/html/whole_half_steps.html
+music_instruments/resources/html/interval_widget.html#tab=explore&locked&steps
 319
 ```
 
