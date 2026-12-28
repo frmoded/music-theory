@@ -3,8 +3,9 @@
 Here's the weird part. Take three C's, C3, C4 and C5, each an octave above the last. The widget starts with C3 and C4 held; click C5 to add it, then press **Play together**, or pick any keys you like.
 
 ```html-embed
-music_instruments/resources/html/piano_keyboard.html
+music_instruments/resources/html/instruments.html#locked&instrument=piano&hold=C3,C4
 392
+caption: Piano keyboard, C3 to C5: click keys to hold them, then play them
 ```
 
 Now the same trick with a single jump, one octave, A3 up to A4:
