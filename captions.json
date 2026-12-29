@@ -67,10 +67,6 @@
     "title": "The circle of fifths with the diminished chords",
     "line": "Click a key or a diminished chord on the ring: each sits above the key whose seventh chord it is; Play sounds the scale"
   },
-  "circle_of_fifths/resources/html/circle_of_fifths_with_diminished.html": {
-    "title": "The circle of fifths with the diminished chords",
-    "line": "Click a key, or a diminished chord on the diminished ring: each sits right above the key whose seventh chord it is; Play sounds the scale"
-  },
   "circle_of_fifths/resources/html/circle_to_score.html": {
     "title": "Draw a progression on the wheel",
     "line": "Pick how long a chord lasts, touch seats on the wheel to add chords, and press Play to hear the lead sheet it writes"
