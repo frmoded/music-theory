@@ -13,15 +13,7 @@ Find the notes of a major or natural minor scale on the keys, step by step, whil
 > 594
 > ```
 >
-> Taught in [[what a scale is (the major scale)]].
-
-> [!example]- Exercise: natural minor
-> ```html-embed
-> scales/resources/html/scale_build_one.html#scale=natural_minor
-> 594
-> ```
->
-> Taught in [[natural minor scale]].
+> Taught in [[what a scale is (the major scale)]], [[natural minor scale]].
 
 ## Build a chosen scale
 
@@ -33,23 +25,7 @@ Pick a tonic and a scale, modes and blues included, then find its notes on the k
 > 759
 > ```
 >
-> Taught in [[modes and minor scales]].
-
-> [!example]- Exercise: pentatonic, blues and more
-> ```html-embed
-> scales/resources/html/scale_build_chosen.html#scales=other
-> 759
-> ```
->
-> Taught in [[other scales]].
-
-> [!example]- Exercise: build any scale
-> ```html-embed
-> scales/resources/html/scale_build_chosen.html#scales=common
-> 759
-> ```
->
-> Taught in [[building scales]].
+> Taught in [[modes and minor scales]], [[other scales]], [[building scales]].
 
 ## Ear exercise: name the scale
 
