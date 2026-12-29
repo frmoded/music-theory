@@ -16,11 +16,11 @@ caption: A treble clef: its curl circles the line for G4; C4 sits on a ledger li
 
 Then there are the C clefs. One sign, and its middle points straight at middle C. Move the sign to another line and middle C moves with it.
 
-The **alto clef** puts middle C on the third line, dead center. Violists read it, and hardly anybody else. ^def-alto-clef
+The **alto clef** puts middle C on the third line, dead center. Violas read it, and so does the alto trombone. It's a small club. ^def-alto-clef
 
 The **tenor clef** puts middle C on the fourth line. Cellists and trombonists switch to it when the part climbs and the bass clef runs out of room. ^def-tenor-clef
 
-The [[percussion clef]] is the odd one out: two thick bars, no pitch at all. A snare drum has no G to point at, so the lines only say which drum to hit. The rest of that story is in [[percussion/notation/notation|percussion notation]].
+The [[percussion clef]] is the odd one out: two thick bars (some scores print a tall narrow box instead), no pitch at all. A snare drum has no G to point at, so the lines only say which drum to hit. The rest of that story is in [[percussion/notation/notation|percussion notation]].
 
 So why does a score show the clef again at the start of every line? Because a line of music is read alone. Your eye drops to the next one in the middle of a phrase, and it has no time to climb back up and check what the lines mean. The clef is printed again so that no line has to be guessed. Nothing changed. It's a courtesy, and a good one.
 
