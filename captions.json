@@ -75,6 +75,10 @@
     "title": "Draw a progression on the wheel",
     "line": "Pick how long a chord lasts, touch seats on the wheel to add chords, and press Play to hear the lead sheet it writes"
   },
+  "circle_of_fifths/resources/html/wheel_show.html#key=C&chords=I,ii,iii,IV,V,vi,vii°": {
+    "title": "The seven chords of C major on the wheel",
+    "line": "The three major chords, the three minor chords and the diminished chord of the key stand side by side"
+  },
   "circle_of_fifths/resources/images/circle_of_fifths_wheel.svg": {
     "title": "The circle of fifths",
     "line": "Twelve keys, a fifth apart, closing into a ring"
