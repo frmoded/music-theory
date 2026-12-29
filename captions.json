@@ -95,10 +95,6 @@
     "title": "Fifths on a line",
     "line": "Seven half steps from C to G, and from B to F♯"
   },
-  "music_instruments/resources/html/guitar_fretboard.html": {
-    "title": "Guitar fretboard",
-    "line": "Click positions from the open strings to fret 12 to hold them, then play them together, up or down"
-  },
   "music_instruments/resources/html/instruments.html": {
     "title": "Instruments",
     "line": "Pick an instrument, click positions to hold them and play them together, up or down; your choices are remembered"
@@ -179,10 +175,6 @@
     "title": "Monochord",
     "line": "Move the bridge along the string, pluck either segment or both, and read the length ratio"
   },
-  "music_instruments/resources/html/piano_keyboard.html": {
-    "title": "Piano keyboard",
-    "line": "Click keys from C3 to C5 to hold them, then play them together, up or down; the menu changes the tuning"
-  },
   "music_instruments/resources/html/rhythm_box.html": {
     "title": "Rhythm box",
     "line": "Click steps for kick, snare and hi-hat, press Play, and shape the groove with tempo, swing and the four banks"
@@ -190,10 +182,6 @@
   "music_instruments/resources/html/tune_shifter.html": {
     "title": "One tune, different starting notes",
     "line": "The notes change; the gaps between them stay"
-  },
-  "music_instruments/resources/html/whole_half_steps.html": {
-    "title": "Whole steps and half steps",
-    "line": "Click two keys to see the gap between them in whole steps and half steps"
   },
   "notes/resources/images/accidental.svg": {
     "title": "Natural, sharp and flat",
