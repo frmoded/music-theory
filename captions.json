@@ -231,18 +231,6 @@
     "title": "Exercise: pentatonic, blues and more",
     "line": "Pick a tonic and a scale, tap its keys and watch the staff fill in; Play plays it; finished scales stay on the shelf"
   },
-  "scales/resources/html/scale_build_major.html": {
-    "title": "Exercise: major scales",
-    "line": "Pick a tonic, tap the keys of the scale and watch the staff fill in; Play lets you hear it; finished scales stay on the shelf"
-  },
-  "scales/resources/html/scale_build_modes_and_minor.html": {
-    "title": "Exercise: modes and minor scales",
-    "line": "Pick a tonic and a scale, tap its keys and watch the staff fill in; Play lets you hear it; finished scales stay on the shelf"
-  },
-  "scales/resources/html/scale_build_natural_minor.html": {
-    "title": "Exercise: natural minor",
-    "line": "Pick a tonic, tap the keys of the scale and watch the staff fill in; Play lets you hear it; finished scales stay on the shelf"
-  },
   "scales/resources/html/scale_build_one.html#scale=major": {
     "title": "Exercise: major scales",
     "line": "Pick a tonic, tap the scale's keys and watch the staff fill in; Play plays it; finished scales stay on the shelf"
@@ -254,14 +242,6 @@
   "scales/resources/html/scale_build_one.html#scale=natural_minor": {
     "title": "Exercise: natural minor",
     "line": "Pick a tonic, tap the scale's keys and watch the staff fill in; Play plays it; finished scales stay on the shelf"
-  },
-  "scales/resources/html/scale_build_other_scales.html": {
-    "title": "Exercise: pentatonic, blues and more",
-    "line": "Pick a tonic and a scale, tap its keys and watch the staff fill in; Play lets you hear it; finished scales stay on the shelf"
-  },
-  "scales/resources/html/scale_ear_build_the_scale.html": {
-    "title": "Exercise: build any scale",
-    "line": "Pick a tonic and a scale, tap its keys and watch the staff fill in; Play lets you hear it; finished scales stay on the shelf"
   },
   "scales/resources/html/scale_ear_name_the_scale.html": {
     "title": "Ear exercise: name the scale",
