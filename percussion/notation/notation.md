@@ -9,4 +9,4 @@ How percussion parts get written and read in this vault's engine — the clef, t
 - [[rhythm score notation]] — the general rhythm-notation vocabulary any instrument's part uses: time signatures, note values, rests
 - [[dots and ties]] — how a note gets longer than its notehead: ties, dots, double dots, and the slur that only looks like a tie
 - [[meter and tuplets]] — beat, tempo and meter, and the tuplets that squeeze in notes where they don't belong
-- [[percussion score notation]] — the four notes above, folded into one
+- [[percussion score notation]] — the first four notes above, folded into one
