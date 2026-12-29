@@ -3,18 +3,6 @@ description: "Every widget about instruments, live on one page."
 ---
 Back to [[all widgets]].
 
-## Guitar fretboard
-
-Six strings in standard tuning, frets 0 to 12: click positions to hold them, then play them together, up or down.
-
-```html-embed
-music_instruments/resources/html/instruments.html#locked&instrument=guitar
-338
-caption: Guitar fretboard: click positions to hold them, then play them
-```
-
-No note teaches this one yet.
-
 ## Instruments
 
 One switch flips between piano, guitar, lute and mandolin; click notes to hold them, then play them together, up or down.
@@ -24,7 +12,7 @@ music_instruments/resources/html/instruments.html
 414
 ```
 
-Taught in [[fretted instruments]], [[piano]].
+Taught in [[fretted instruments]], [[piano]], [[pitch]].
 
 ## Lute fretboard
 
@@ -47,27 +35,3 @@ music_instruments/resources/html/monochord.html
 ```
 
 Taught in [[monochord]], [[beats]], [[harmony]], [[nice]], [[why 12 notes]].
-
-## Piano keyboard
-
-A plain keyboard, no tricks: hold any keys and play them together or in turn; it starts with C3 and C4 held.
-
-```html-embed
-music_instruments/resources/html/instruments.html#locked&instrument=piano&hold=C3,C4
-392
-caption: Piano keyboard, C3 to C5: click keys to hold them, then play them
-```
-
-Taught in [[pitch]].
-
-## C major on the piano
-
-The piano opens with C, E and G already held: C major, served up, so all you do is listen.
-
-```html-embed
-music_instruments/resources/html/instruments.html#locked&instrument=piano&hold=C4,E4,G4
-331
-caption: Piano keyboard with C, E and G held
-```
-
-No note teaches this one yet.
