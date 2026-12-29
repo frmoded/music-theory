@@ -8,7 +8,7 @@ caption: Five beats of C: a whole note tied to a quarter
 
 A **slur** is the trap: it is drawn as *the exact same curved line* as a tie, over or under a group of notes, but it means something completely different — connected, legato phrasing across *different* pitches, not "these two are really one note." Same mark on the page, opposite job, and that's the entire source of the confusion. (No picture for this one: the score page here has no slur mark yet.)
 
-A **dot** adds half the note's own value back onto itself — a quarter note plus an eighth, written as one dotted quarter, the standard way to notate three beats' worth of duration without a tie:
+A **dot** adds half the note's own value back onto itself — dot a half note and there are your three beats, no tie needed; dot a quarter and you get a quarter plus an eighth, a beat and a half:
 
 ```html-embed
 scales/resources/html/score_show.html#locked&notes=C4:3/8&play
