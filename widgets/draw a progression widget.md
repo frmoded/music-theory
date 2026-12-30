@@ -11,3 +11,16 @@ circle_of_fifths/resources/html/circle_to_score.html
 ```
 
 Taught in [[drawing a progression on the wheel]].
+
+## Settings
+
+This widget has no settings: it always opens the same way.
+
+## Variants
+
+> [!example]- Draw a progression
+> ```html-embed
+> circle_of_fifths/resources/html/circle_to_score.html
+> 1947
+> ```
+> Used in [[drawing a progression on the wheel]].
