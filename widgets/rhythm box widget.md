@@ -11,3 +11,16 @@ music_instruments/resources/html/rhythm_box.html
 ```
 
 Taught in [[rhythm box]].
+
+## Settings
+
+This widget has no settings: it always opens the same way.
+
+## Variants
+
+> [!example]- The rhythm box
+> ```html-embed
+> music_instruments/resources/html/rhythm_box.html
+> 439
+> ```
+> Used in [[rhythm box]].
