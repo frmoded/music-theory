@@ -7,7 +7,7 @@ Plays two keys and you judge how far apart they sit on the wheel; closer on the 
 
 ```html-embed
 circle_of_fifths/resources/html/circle_exercise_hear_distance.html
-654
+702
 ```
 
 Taught in [[practicing the circle]].
