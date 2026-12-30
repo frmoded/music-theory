@@ -29,7 +29,7 @@ circle_of_fifths/resources/html/circle_exercise_outer_ring.html
 Tap a key. Its major scale appears in the score, sharps and flats written right on the notes. Not sure how a major scale is built? See [[building scales]]. Count the sharps and flats. The count comes from the scale. Not from a trick with a wheel. Do all twelve, in any order.
 
 ```html-embed
-circle_of_fifths/resources/html/circle_exercise_signature_counts.html
+circle_of_fifths/resources/html/circle_of_fifths.html#exercise=sharps_flats
 487
 ```
 
