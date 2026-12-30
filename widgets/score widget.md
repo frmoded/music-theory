@@ -29,3 +29,13 @@ They stand after the `#` in the first line of the block, with `&` between them.
 | `time` | like `3/4` or `6/8` | `4/4` | its time signature |
 | `tempo` | 40 to 240 | `100` | its tempo |
 | `clef` | `treble`, `bass`, `alto`, `tenor`; two for two staves | `treble` | its clefs |
+
+## Variants
+
+> [!example]- The score
+> ```html-embed
+> scales/resources/html/score_edit.html
+> 694
+> caption: Write a melody with the keyboard, repair it, put chords over it and drums under it, and play it
+> ```
+> No note teaches this one yet.
