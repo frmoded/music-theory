@@ -3,7 +3,7 @@ description: "Every widget of this vault, one note each, area by area."
 ---
 Every widget of this vault, live, area by area. No lessons here: each one links to the note that teaches it.
 
-There are 31 widgets (counted 2026-12-30).
+There are 30 widgets (counted 2026-12-30).
 
 ## Scales
 
@@ -29,7 +29,6 @@ There are 31 widgets (counted 2026-12-30).
 - [[build the outer ring widget]]
 - [[build the inner ring widget]]
 - [[build the middle ring widget]]
-- [[add the sharps and flats widget]]
 - [[history of the circle widget]]
 - [[circle of fifths widget]]
 
@@ -68,3 +67,4 @@ There are 31 widgets (counted 2026-12-30).
 | date | widgets | change |
 |---|---|---|
 | 2026-12-30 | 31 | first count |
+| 2026-12-30 | 30 | 31 to 30: the sharps and flats exercise became a setting of the circle of fifths widget (1333) |
