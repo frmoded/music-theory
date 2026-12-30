@@ -7,7 +7,7 @@ Touch seats on the wheel to build a progression, press Play, and read chord symb
 
 ```html-embed
 circle_of_fifths/resources/html/circle_to_score.html
-1899
+1947
 ```
 
 Taught in [[drawing a progression on the wheel]].
