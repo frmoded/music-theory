@@ -11,3 +11,16 @@ circle_of_fifths/resources/html/circle_exercise_hear_distance.html
 ```
 
 Taught in [[practicing the circle]].
+
+## Settings
+
+This widget has no settings: it always opens the same way.
+
+## Variants
+
+> [!example]- Hear the distance
+> ```html-embed
+> circle_of_fifths/resources/html/circle_exercise_hear_distance.html
+> 702
+> ```
+> Used in [[practicing the circle]].
