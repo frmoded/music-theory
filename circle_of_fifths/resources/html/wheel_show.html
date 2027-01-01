@@ -821,7 +821,7 @@
   if (settings.play) { var b = document.createElement("button"); b.type = "button"; b.id = "play"; b.textContent = "▶ Play"; b.addEventListener("click", play); $("wrap").appendChild(b);
     document.querySelector(".wheelbox").style.maxWidth = "min(348px, calc(100vh - 44px))"; }          // 1298: in a frame lower than wheel and button (a lane page's, which the link opens this page in) the wheel is smaller, so that Play is in sight
   // 1354: a page whose link opened the wheel in its own frame says so with `back`: a link to that page beside Play. Only a page beside this one, and only at a web address.
-  if (settings.play && /^[\w-]+\.html(#[\w=&-]*)?$/.test(settings.back) && /^https?:$/.test(location.protocol)) { var r = document.createElement("div"), a = document.createElement("a"); r.className = "row"; a.id = "back"; a.textContent = "Back to the chords"; a.href = settings.back;
+  if (settings.play && /^[\w-]+\.html(#[\w=&%-]*)?$/.test(settings.back) && /^https?:$/.test(location.protocol)) { var r = document.createElement("div"), a = document.createElement("a"); r.className = "row"; a.id = "back"; a.textContent = "Back to the chords"; a.href = settings.back;
     $("wrap").appendChild(r); r.appendChild(b); r.appendChild(a); }
 })();
 </script>

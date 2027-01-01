@@ -1,5 +1,5 @@
 ---
-description: "The chords of a key widget, live."
+description: "The chords of a key widget, live, with its settings."
 ---
 Back to [[all widgets]].
 
@@ -14,7 +14,12 @@ Taught in [[the three jobs of a chord]].
 
 ## Settings
 
-This widget has no settings: it always opens the same way.
+They stand after the `#` in the first line of the block, with `&` between them.
+
+| setting | values | without it | what it does |
+|---|---|---|---|
+| `key` | one of the 13 keys of the list, like `G`, `Bb` or `F%23` | `C` | the key it opens with |
+| `dev` | on | off | a folded line Settings under the widget: a control for each setting, and the line to copy |
 
 ## Variants
 
@@ -24,3 +29,10 @@ This widget has no settings: it always opens the same way.
 > 339
 > ```
 > Used in [[the three jobs of a chord]].
+
+> [!example]- With its Settings panel
+> ```html-embed
+> chord_progressions/resources/html/chords_of_a_key.html#dev
+> 367
+> ```
+> Open Settings under the widget. Each change there changes the widget and the line to copy into a note.
