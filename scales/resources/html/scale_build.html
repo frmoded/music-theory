@@ -13,9 +13,20 @@
   .wrap { max-width: 460px; }
   svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
   .row { display: flex; align-items: center; gap: 8px; margin: 3px 0 0; flex-wrap: wrap; min-height: 30px; }
-  button { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--axis); border-radius: 6px; padding: 4px 12px; min-height: 30px; cursor: pointer; }
+  #choose { margin-top: 0; flex-wrap: nowrap; }      /* one line at every width: the scale select shrinks (an ellipsis) instead of wrapping the row, so the page keeps one height whatever the spelling of the tonics */
+  #choose select { min-width: 0; }
+  #tonic { flex: 0 0 auto; }
+  #scale { flex: 1 1 0; max-width: 230px; text-overflow: ellipsis; }
+  #choose label, #choose button { flex: 0 0 auto; }                         /* the first row's top margin would collapse through the body and push the page's content 3 px past its own height */
+  @media (max-width: 279px) { #choose label { display: none; } }          /* 1312: the Random button stays inside a narrow frame */
+  label { color: var(--ink); }
+  select, button { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--axis); border-radius: 6px; padding: 4px 8px; min-height: 30px; }
+  button { cursor: pointer; padding: 4px 12px; }
   button:disabled { opacity: 0.45; cursor: default; }
-  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  button:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+  button[aria-pressed="true"] { background: var(--highlight); border-color: var(--ink); }
+  .switch { gap: 4px; }
+  .switch button { padding: 3px 8px; min-height: 26px; font-size: 11px; white-space: nowrap; }
   .chips { gap: 4px; min-height: 24px; }
   .chip { min-width: 26px; text-align: center; background: var(--chip); border: 1px solid #DDDDD2; border-radius: 4px; color: var(--ink); font-size: 12px; line-height: 20px; padding: 0 5px; }
   .chip.h { background: #E7EEF8; border-color: #C6D3E6; } .chip.w { background: #F2F2EC; } .chip.t { background: #F8E2D9; border-color: #E7C2B3; }
@@ -47,10 +58,11 @@
   .letter.sounding { background: #9DD9B5; }
   .letter.tonic { border-color: var(--accent); }
   .completed { min-height: 18px; margin: 3px 0 0; font-size: 12px; color: var(--muted); }
-  /* The SHELF (2026-11-19-0938): twelve slots, one per tonic, UNDER the build area, in a FIXED grid: 4 columns x 3 rows, 3 columns x 4 rows below 420 px (CSS only, no JavaScript layout). Every slot has the same fixed height whether it is empty or holds a mini score, so the page keeps one height in every state. An unbuilt slot is a quiet dashed outline with the tonic's name; a completed one is a white card with the scale's mini score and its name under it; the tonic being built has its border in the accent colour. Nothing changes when the pointer rests on a slot. */
+  /* The SHELF (2026-11-19-0938): twelve slots, one per tonic OF THE SCALE CHOSEN, UNDER the build area, in a FIXED grid: 4 columns x 3 rows, 3 columns x 4 rows below 420 px (CSS only, no JavaScript layout). Every slot has the same fixed height whether it is empty or holds a mini score (room for a name of two lines: "G sharp diminished (half-whole)"), so the page keeps one height in every state. An unbuilt slot is a quiet dashed outline with the tonic's name; a completed one is a white card with the scale's mini score and its name under it; the tonic being built has its border in the accent colour. Nothing changes when the pointer rests on a slot. */
   #shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 3px 0 0; }
   @media (max-width: 419px) { #shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .slot { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; height: 56px; padding: 2px 3px; text-align: center; background: transparent; border: 1px dashed #C9C9BE; border-radius: 6px; color: var(--muted); }
+  .slot { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; height: 70px; padding: 2px 3px; text-align: center; background: transparent; border: 1px dashed #C9C9BE; border-radius: 6px; color: var(--muted); }
+  .one .slot { height: 56px; }          /* one scale: a name of one line ("G sharp natural minor") */
   .slot .nm { font-size: 14px; line-height: 18px; }
   .slot .mini { display: none; flex: 0 0 auto; width: 100%; height: 36px; }
   .slot.done { justify-content: flex-start; padding-top: 4px; background: #fff; border: 1px solid var(--axis); color: var(--ink); }
@@ -64,8 +76,10 @@
   #prompt { min-height: 36px; margin: 3px 0 0; color: var(--ink); font-size: 13px; }
   #hint { color: var(--ink); font-size: 12px; }
   .score { display: flex; align-items: center; gap: 10px; margin: 3px 0 0; min-height: 22px; font-size: 12px; }
-  #wrongs { color: var(--ink); }
+  #counter { color: var(--ink); }
   .linkbtn { background: none; border: 0; padding: 0; min-height: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 12px; }
+  #board { margin: 1px 0 0; min-height: 18px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  #board b { color: var(--ink); }
   .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   /* 2026-12-30-1331: the dark look */
   @media (prefers-color-scheme: dark) {
@@ -84,7 +98,7 @@
 <body>
 <script data-settings-panel>/* 1346: only with `dev` in the line */
 (function () {
-  var PAGE = "scales/resources/html/scale_build_one.html", SETTINGS = [["scale","one","major",["major","natural_minor"]],["menu","on"],["locked","on"]];
+  var PAGE = "scales/resources/html/scale_build.html", SETTINGS = [["scale","one","major",["major","natural_minor"]],["scales","one","one scale",["modes_and_minor","other","common","all"]],["menu","on"],["locked","on"]];
   if (location.hash.search(/[#&]dev(?=&|$)/) < 0) return;
   var line = location.hash.slice(1).split("&").filter(function (x) { return x && x !== "dev"; }), known = Object.keys(window), open = false, last = "", sounds = [], head = "", rest = "", down = false, due = false, copied = false;
   // in a note the frame is sandboxed: it can neither change its address nor load again. So the page's own source is kept (as text, before any of it runs) and written into the frame anew, with the line in place of location.hash
@@ -134,15 +148,18 @@
 })();
 </script>
 <div class="wrap">
+<template data-when="chosen"><div class="row" id="choose"><label for="tonic">Tonic</label><select id="tonic" aria-label="Tonic"></select><label for="scale" id="scale-label">Scale</label><select id="scale" aria-label="Scale"></select><button type="button" id="random">Random</button></div></template>
+<template data-when="chosen"><div class="row switch" id="levels" role="group" aria-label="Choose a level"></div></template>
 <div id="prompt" aria-live="off"></div>
 <svg id="strip" role="group" aria-label="Piano keys, C4 to C6"></svg>
 <svg id="staff" role="img"></svg>
 <div class="row chips" id="chips" role="list" aria-label="The steps of the scale in half steps"></div>
 <div class="letters" id="letters" role="list" aria-label="The notes of the scale"></div>
-<div class="row"><button type="button" id="play" disabled>Play</button><span id="hint"></span></div>
-<div class="score"><span id="wrongs"></span><button id="reset" class="linkbtn" type="button">Reset</button></div>
+<div class="row"><button type="button" id="play" disabled>Play</button><template data-when="chosen"><button type="button" id="again">New exercise</button></template><span id="hint"></span></div>
+<div class="score"><template data-when="chosen"><span id="counter"></span></template><button id="reset" class="linkbtn" type="button">Reset</button></div>
+<template data-when="chosen"><div id="board" aria-label="Score of each level"></div></template>
 <div id="completed" class="completed"></div>
-<span id="shelf-name" class="sr">Tonics: tap one to build its scale. A completed one shows the score of its scale.</span>
+<template data-when="chosen"><span id="shelf-name" class="sr">Tonics of the chosen scale: tap one to build it. A completed one shows the score of its scale.</span></template><template data-when="one"><span id="shelf-name" class="sr">Tonics: tap one to build its scale. A completed one shows the score of its scale.</span></template>
 <div id="shelf" role="group" aria-labelledby="shelf-name"></div>
 <span id="sr" class="sr" role="status" aria-live="polite"></span>
 </div>
@@ -150,18 +167,16 @@
 (function run(use) {
   "use strict";
   var HASH = use || (typeof location === "undefined" ? "" : location.hash), MENU = /^(?!.*[#&]locked).*[#&]menu\b/.exec(HASH) && document.querySelector(".wrap").cloneNode(true);  // 1315
-  // ==== config BEGIN (2026-11-17-2003): the scales this exercise offers: the ONLY lines that differ between the scale exercise files (and the <title>); a test pins everything else identical ====
-  var SCALES = (function (asked, sets) { var name = asked ? asked[1] || "" : "major"; return Object.prototype.hasOwnProperty.call(sets, name) ? sets[name] : (document.querySelector(".wrap").textContent = "There is no scale \"" + name + "\" here. Write scale=major or scale=natural_minor.", null); })(/[#&]scale(?:=([^&]*))?(?=&|$)/.exec(HASH), { major: ["major"], natural_minor: ["natural_minor"] });          // 1310: the set the embed line names (#scale=natural_minor)
-  if (!SCALES) return;
-  // 2026-11-19-0994 - the two RULES of this variant, as flags (the generator's FILES entries carry the values; src/scale-build-no-count-0994.test.ts pins both ways).
-  // COUNT_WRONG_TAPS: true = the older rule (the THIRD wrong tap ends the build as failed, "Wrong taps: n of 3"); false = wrong taps are not counted: no limit, no "gaveup", no counter text anywhere, a wrong tap keeps its quiet mark and the plain hint "Not in the scale."; a pair is completed when it is built, and neither its end screen nor its finished view shows wrong-tap marks.
-  // SHOW_STEP_CHIPS: true = the W W H row (#chips) under the staff once the build ends; false = the row is not made at all (the letters sit directly under the staff).
-  var COUNT_WRONG_TAPS = false;
-  var SHOW_STEP_CHIPS = false;
+  // ==== config BEGIN (2026-12-31-1357): what the embed line asks for. #scale=natural_minor: one scale, wrong taps are not counted, nothing is open until a tonic is picked. #scales=other: a tonic and a scale to choose, levels and scores. Without either: scale=major. With both, `scales` counts. ====
+  var ONE = { major: ["major"], natural_minor: ["natural_minor"] }, CHOSEN = { modes_and_minor: ["ionian", "dorian", "phrygian", "lydian", "mixolydian", "aeolian", "locrian", "natural_minor", "harmonic_minor", "melodic_minor"], other: ["major_pentatonic", "minor_pentatonic", "blues", "whole_tone", "diminished_wh", "diminished_hw"], common: ["major", "natural_minor", "harmonic_minor", "dorian", "mixolydian", "major_pentatonic", "minor_pentatonic"], all: ["major", "natural_minor", "harmonic_minor", "melodic_minor", "ionian", "dorian", "phrygian", "lydian", "mixolydian", "aeolian", "locrian", "major_pentatonic", "minor_pentatonic", "blues", "whole_tone", "diminished_wh", "diminished_hw"] };
+  var LINE = /[#&]scales(?:=([^&]*))?(?=&|$)/.exec(HASH), COUNTED = !!LINE, SETS = COUNTED ? CHOSEN : ONE; if (!LINE) LINE = /[#&]scale(?:=([^&]*))?(?=&|$)/.exec(HASH);
+  var ASKED = LINE ? LINE[1] || "" : Object.keys(ONE)[0], SCALES = Object.prototype.hasOwnProperty.call(SETS, ASKED) ? SETS[ASKED] : null;
+  if (!SCALES) { document.querySelector(".wrap").textContent = "There is no " + (COUNTED ? "set" : "scale") + " \"" + ASKED + "\" here. Write " + Object.keys(SETS).map(function (n) { return (COUNTED ? "scales=" : "scale=") + n; }).join(", ").replace(/, (?=[^,]*$)/, " or ") + "."; return; }
   // ==== config END ====================================================================================================================
-  // 2026-11-18-0930 - the SCALE EXERCISE, simple variant (scale_build_major, scale_build_natural_minor): build a scale on the piano, with the staff filling in beside it. NO levels, NO New exercise, NO Random: one rule. The twelve tonics of the SHELF under the build area are the chooser; tapping one starts that key at once, a fresh build (a tap on the slot of the current key, a failed one or a new one); a tap on the slot of a COMPLETED key shows its finished scale instead (2026-11-19-0955: see pick). On first open nothing is started ("Pick a tonic (home note)."). The tonic is marked; tap the other notes of the scale on the keys, in any order, up to the octave. Each right key lights and puts its note on the treble staff with the scale's proper spelling; a wrong key is marked and puts nothing on the staff. With COUNT_WRONG_TAPS on (the older rule) the THIRD wrong tap ends the build as failed (the key is not counted); all notes found within 3 wrong taps = completed (counted once per key, kept when the key is failed later); with it off (2026-11-19-0994: both single-scale files) wrong taps are not counted at all: the build ends only when every note is found. When the build ends (completed, or failed) the whole scale is on the staff (the notes you missed dashed), the letters (and with SHOW_STEP_CHIPS the whole and half steps) appear (they are the answer, so only now), the answer stays on screen until you tap a slot, and Play plays the scale up.
-  // 2026-11-19-0938 - the SHELF: twelve slots, one per tonic, in a fixed CSS grid (the room is reserved from the start, so the page has ONE height). An unbuilt slot is a quiet outline with the tonic's name; a COMPLETED build (all notes found within the 3 wrong taps) fills its slot with a MINI SCORE of the scale (drawn by the same `drawStaff` as the main staff: see drawMini) and the name under it ("G major"); a failed build leaves its slot empty and tappable; a completed slot stays until Reset or reload and is tappable (it shows its finished scale in the main staff: the main staff and the mini score are the same scale).
-  // It looks like the Scales hub player (scale_player.html) and shares its blocks, byte for byte (pinned by a test): the scale core, the piano voice and the scale view (strip and staff). The exercise core is the one of the three other exercise files minus the level machinery (src/scale-build-simple.test.ts pins both). Memory only: the sandboxed page has no storage.
+  // The SCALE EXERCISE: build a scale on the piano, with the staff filling in beside it. The tonic is marked; tap the other notes of the scale on the keys, in any order, up to the octave. A right key lights and puts its note on the staff with the scale's proper spelling; a wrong key is marked and puts nothing there. When it ends the whole scale is on the staff, the letters appear (they are the answer, so only now) and Play plays the scale up.
+  // The SHELF under it: twelve slots, one per tonic of the scale on show, in a fixed grid, so the page has one height. A completed build fills its slot with a mini score (drawn by the same `drawStaff` as the main staff). A tap on a slot starts that tonic; on a completed one it shows the finished scale and starts nothing.
+  // Two RULES, one engine (1357; until then two pages, scale_build_one and scale_build_chosen). COUNTED off: wrong taps have no limit and no count, the quiet marks go when the scale is built, no row of steps. COUNTED on: Easy, Medium and Hard allow 5, 3 and 1 wrong taps, each level has its score, the steps stand under the staff.
+  // It looks like the Scales hub player (scale_player.html) and shares its blocks, byte for byte (pinned by a test): the scale core, the piano voice and the scale view (strip and staff). Memory only: the sandboxed page has no storage.
   // ---- pure functions (no DOM; the node harness exports them) ------------------------------------------------------------------------------------------
   var BASE = 60, LOW = 60, HIGH = 84, A4_HZ = 440, STEP_SECONDS = 0.45, NOTE_LEN = 0.7;                 // the strip is C4..C6; a scale sits on the tonic's pitch class in the octave from C4 (so the staff and the strip agree)
   function midiToHz(m) { return A4_HZ * Math.pow(2, (m - 69) / 12); }
@@ -323,23 +338,25 @@
   function spNameText(n) { return SP_LETTERS[n.l] + spAccText(n.a); }
   function spWords(n) { return SP_LETTERS[n.l] + spAccWords(n.a); }
   // ==== spelling END ================================================================================================================================================================
-  // ==== exercise core BEGIN (2026-11-18-0930, simple variant) ======================================================================================
+  // ==== exercise core BEGIN (2026-11-17-2003) ======================================================================================================
   // The state of one exercise, pure. `notes` are the midis of the scale from the tonic up to its octave (the tonic placed from C4, the same as the player); the tonic is given and the octave note is not asked, so the notes to find are `notes` without its ends.
-  // ONE rule: the third wrong tap ends the build as failed (only when COUNT_WRONG_TAPS is on; 2026-11-19-0994: off = no limit, wrong taps are only marked).
-  var EX_WRONG_TAPS = 3;
+  var EX_LEVELS = ["easy", "medium", "hard"], EX_ATTEMPTS = { easy: 5, medium: 3, hard: 1 }, EX_DEFAULT_LEVEL = "medium";          // used when wrong taps are COUNTED
+  function exLevelName(l) { return l.charAt(0).toUpperCase() + l.slice(1); }
+  function exAttempts(level) { return !COUNTED ? Infinity : EX_ATTEMPTS.hasOwnProperty(level) ? EX_ATTEMPTS[level] : EX_ATTEMPTS[EX_DEFAULT_LEVEL]; }
   function exCopy(s, patch) { var o = {}, k; for (k in s) o[k] = s[k]; for (k in patch) o[k] = patch[k]; return o; }
-  // A fresh exercise: phase "building" until it is built or the wrong taps run out ("done"). `left` = the wrong taps still allowed.
-  function exStart(tonic, scaleId) { return { phase: "building", tonic: tonic, scale: scaleId, notes: scaleMidis(tonic, scaleId, "up", BASE), left: EX_WRONG_TAPS, found: [], wrong: [], missed: false, outcome: null }; }
+  // A fresh exercise: phase "building" until it is built or the wrong taps run out ("done").
+  function exStart(tonic, scaleId, level) { return { phase: "building", tonic: tonic, scale: scaleId, level: level, notes: scaleMidis(tonic, scaleId, "up", BASE), left: exAttempts(level), found: [], wrong: [], missed: false, outcome: null }; }
   function exTargets(s) { return s.notes.slice(1, s.notes.length - 1); }
-  // One tapped key. Ignored: the exercise is over, the tonic, the octave note, a key outside the octave above the tonic, a key already marked. A key of the scale is found (free); another key is a wrong tap; the last note found builds it; the third wrong tap ends it (COUNT_WRONG_TAPS off: it never does: `left` stays, the wrong key is only marked, `missed` says the last tap was wrong; the build that completes CLEARS its wrong taps: the quiet marks live during the build only, so the end screen and the finished view of the slot, which are the same state, show none).
+  // One tapped key. Ignored: the exercise is over, the tonic, the octave note, a key outside the octave above the tonic, a key already marked. A key of the scale is found (free); another key is a wrong tap; the last note found builds it; the last wrong tap ends it. `first`: this was the exercise's first tap.
   function exTap(s, midi) {
-    if (s.phase !== "building" || midi <= s.notes[0] || midi >= s.notes[s.notes.length - 1] || s.found.indexOf(midi) >= 0 || s.wrong.indexOf(midi) >= 0) return { state: s, event: "ignored" };
+    if (s.phase !== "building" || midi <= s.notes[0] || midi >= s.notes[s.notes.length - 1] || s.found.indexOf(midi) >= 0 || s.wrong.indexOf(midi) >= 0) return { state: s, event: "ignored", first: false };
+    var first = s.found.length === 0 && s.wrong.length === 0;
     if (exTargets(s).indexOf(midi) >= 0) {
       var found = s.found.concat([midi]), built = found.length === exTargets(s).length;
-      return { state: exCopy(s, { phase: built ? "done" : "building", found: found, wrong: built && !COUNT_WRONG_TAPS ? [] : s.wrong, missed: false, outcome: built ? "built" : null }), event: built ? "built" : "right" };
+      return { state: exCopy(s, { phase: built ? "done" : "building", found: found, wrong: built && !COUNTED ? [] : s.wrong, missed: false, outcome: built ? "built" : null }), event: built ? "built" : "right", first: first };
     }
-    var wrong = s.wrong.concat([midi]), left = COUNT_WRONG_TAPS ? s.left - 1 : s.left, over = COUNT_WRONG_TAPS && left <= 0;
-    return { state: exCopy(s, { phase: over ? "done" : "building", wrong: wrong, missed: true, left: Math.max(0, left), outcome: over ? "gaveup" : null }), event: over ? "gaveup" : "wrong" };
+    var wrong = s.wrong.concat([midi]), left = s.left - 1;
+    return { state: exCopy(s, { phase: left <= 0 ? "done" : "building", wrong: wrong, missed: true, left: Math.max(0, left), outcome: left <= 0 ? "gaveup" : null }), event: left <= 0 ? "gaveup" : "wrong", first: first };
   }
   function exRemaining(s) { return exTargets(s).length - s.found.length; }
   // The octave note is the tonic again: its spelling is the tonic's, one octave up (the player's `withOctave`).
@@ -353,34 +370,47 @@
       return o;
     });
   }
-  // The words. An exercise, never a test. Nothing is started on first open (state null): "Pick a tonic (home note)."
+  // A random tonic and scale from the page's list, never the pair that is on screen (a list of one scale still changes the tonic).
+  function exRandom(scales, rng, current) {
+    var t, id, tries = 0;
+    do { t = Math.min(11, Math.floor(rng() * 12)); id = scales[Math.min(scales.length - 1, Math.floor(rng() * scales.length))]; tries++; } while (current && current.tonic === t && current.scale === id && tries < 50);
+    return { tonic: t, scale: id };
+  }
+  // The words. An exercise, never a test. Nothing is started (state null) until a tonic is picked, when wrong taps are not counted.
   function exTitle(s) { return scaleTitle(s.tonic, s.scale); }
-  function exWrongText(s) { return s && COUNT_WRONG_TAPS ? "Wrong taps: " + s.wrong.length + " of " + EX_WRONG_TAPS : ""; }
-  function exCountTail(s) { return COUNT_WRONG_TAPS ? " " + exWrongText(s) + "." : ""; }               // the count at the end of an announcement: nothing at all when wrong taps are not counted
   function exPrompt(s) {
     if (!s) return "Pick a tonic (home note).";
     if (s.phase === "building") return "Exercise: build " + exTitle(s) + ". Tap the other " + exTargets(s).length + " notes on the keys, in any order.";
     return s.outcome === "built" ? "Exercise done: you built " + exTitle(s) + ". All " + exTargets(s).length + " notes found." : "Exercise over: out of wrong taps. The notes you missed are dashed.";
   }
+  function exLeft(s, before, after) { return COUNTED ? before + s.left + (s.left === 1 ? " wrong tap left" : " wrong taps left") + after : ""; }          // nothing at all when they are not counted
   function exHint(s) {
     if (!s) return "";
     if (s.phase !== "building") return "Press Play to hear it.";
-    if (!COUNT_WRONG_TAPS && s.missed) return "Not in the scale.";                                  // 2026-11-19-0994: the quiet hint after a wrong tap, until the next right one
-    return exRemaining(s) + " to find";
+    if (!COUNTED && s.missed) return "Not in the scale.";                                  // the quiet hint after a wrong tap, until the next right one
+    return exRemaining(s) + " to find" + exLeft(s, ", ", "");
   }
   function exAnnounce(s, event) {
-    if (event === "start") return "Exercise: build " + scaleWords(s.tonic, s.scale) + ". The tonic is marked." + exCountTail(s);
+    var tl = exLeft(s, " ", ".");
+    if (event === "start") return (COUNTED ? "New exercise: build " : "Exercise: build ") + scaleWords(s.tonic, s.scale) + ". The tonic is marked." + tl;
     if (event === "show") return "Showing the scale you built: " + scaleWords(s.tonic, s.scale) + ". Press Play to hear it.";
     if (event === "right") return "That note is in the scale. " + exRemaining(s) + " to find.";
-    if (event === "wrong") return "Not in the scale." + exCountTail(s);
+    if (event === "wrong") return "Not in the scale." + tl;
     if (event === "built") return "You built " + scaleWords(s.tonic, s.scale) + ". Press Play to hear it.";
-    if (event === "gaveup") return "Out of wrong taps." + exCountTail(s) + " The scale is " + scaleWords(s.tonic, s.scale) + ". Press Play to hear it.";
+    if (event === "gaveup") return "Out of wrong taps. The scale is " + scaleWords(s.tonic, s.scale) + ". Press Play to hear it.";
     return "";
   }
   function exKeyName(m) { return ["C", "C sharp", "D", "D sharp", "E", "F", "F sharp", "G", "G sharp", "A", "A sharp", "B"][((m % 12) + 12) % 12] + " " + (Math.floor(m / 12) - 1); }
   // Play: the scale up, one note after the other (only when the exercise is over: playing it earlier would be the answer).
   function exPlayPlan(s) { return !s || s.phase !== "done" ? [] : s.notes.map(function (m, i) { return { midi: m, when: i * STEP_SECONDS, index: i }; }); }
-  // 2026-11-19-0850 - the COMPLETED count: which (scale, tonic) pairs have been built within the 3 wrong taps. Memory only (a reload resets it). A pair stays completed when it is failed later; the count is per file (N = the scales this file offers x 12 tonics).
+  // The scores, per LEVEL: score = exercises built, tried = exercises started (a first tap). Immutable. Memory only.
+  function exEmptyScores() { var s = {}; EX_LEVELS.forEach(function (l) { s[l] = { score: 0, tried: 0 }; }); return s; }
+  function exBump(scores, level, dScore, dTried) { var out = {}; EX_LEVELS.forEach(function (l) { out[l] = { score: scores[l].score, tried: scores[l].tried }; }); out[level].score += dScore; out[level].tried += dTried; return out; }
+  function exTried(scores, level) { return exBump(scores, level, 0, 1); }
+  function exBuilt(scores, level) { return exBump(scores, level, 1, 0); }
+  function exCounterText(scores, level) { var c = scores[level]; return exLevelName(level) + ": score " + c.score + " of " + c.tried + (c.tried === 1 ? " exercise" : " exercises"); }
+  function exBoardText(scores) { return EX_LEVELS.map(function (l) { return exLevelName(l) + " " + scores[l].score + "/" + scores[l].tried; }); }
+  // 2026-11-19-0850 - the COMPLETED count: which (scale, tonic) pairs have been built within the level's wrong taps, at any level. Memory only (a reload resets it, like the score). A pair stays completed when it is failed later; the count is per file (N = the scales this file offers x 12 tonics).
   function exPairKey(tonic, scaleId) { return scaleId + ":" + tonic; }
   function exCompletedAdd(done, tonic, scaleId) { var o = {}, k; for (k in done) o[k] = true; if (SCALES.indexOf(scaleId) >= 0 && tonic >= 0 && tonic <= 11 && Math.floor(tonic) === tonic) o[exPairKey(tonic, scaleId)] = true; return o; }
   function exCompletedCount(done) { var n = 0, k; for (k in done) if (done[k]) n++; return n; }
@@ -497,14 +527,17 @@
   }
   // ==== piano voice END ===========================================================================================================================
   if (typeof document === "undefined") {           // node test harness
-    module.exports = { LOW: LOW, HIGH: HIGH, BASE: BASE, STEP_SECONDS: STEP_SECONDS, SCALES: SCALES, SC_SCALES: SC_SCALES, scaleNotes: scaleNotes, spellScale: spellScale, scaleTitle: scaleTitle, scaleWords: scaleWords, tonicName: tonicName, recipeOf: recipeOf, noteName: noteName, noteWords: noteWords, scScale: scScale, exWithOctave: exWithOctave, scaleMidis: scaleMidis,
-      EX_WRONG_TAPS: EX_WRONG_TAPS, exStart: exStart, exTargets: exTargets, exTap: exTap, exRemaining: exRemaining, exStaffNotes: exStaffNotes, exTitle: exTitle, exPrompt: exPrompt, exHint: exHint, exAnnounce: exAnnounce, exKeyName: exKeyName, exPlayPlan: exPlayPlan, exWrongText: exWrongText, COUNT_WRONG_TAPS: COUNT_WRONG_TAPS, SHOW_STEP_CHIPS: SHOW_STEP_CHIPS,
-      exPairKey: exPairKey, exCompletedAdd: exCompletedAdd, exCompletedCount: exCompletedCount, exTotal: exTotal, exAllDone: exAllDone, exHomesDone: exHomesDone, exCompletedText: exCompletedText, exMiniScore: exMiniScore, exKeepFinished: exKeepFinished, exFinishedView: exFinishedView, midiToHz: midiToHz, isBlack: isBlack, pianoVoice: pianoVoice, pianoBus: pianoBus, PIANO_OSC_PER_NOTE: PIANO_OSC_PER_NOTE };
+    module.exports = { COUNTED: COUNTED, LOW: LOW, HIGH: HIGH, BASE: BASE, STEP_SECONDS: STEP_SECONDS, SCALES: SCALES, SC_SCALES: SC_SCALES, scaleNotes: scaleNotes, spellScale: spellScale, scaleTitle: scaleTitle, scaleWords: scaleWords, tonicName: tonicName, recipeOf: recipeOf, noteName: noteName, noteWords: noteWords, scScale: scScale, exWithOctave: exWithOctave, scaleMidis: scaleMidis,
+      EX_LEVELS: EX_LEVELS, EX_DEFAULT_LEVEL: EX_DEFAULT_LEVEL, exAttempts: exAttempts, exStart: exStart, exTargets: exTargets, exTap: exTap, exRemaining: exRemaining, exStaffNotes: exStaffNotes, exRandom: exRandom, exTitle: exTitle, exPrompt: exPrompt, exHint: exHint, exAnnounce: exAnnounce, exKeyName: exKeyName, exPlayPlan: exPlayPlan,
+      exEmptyScores: exEmptyScores, exPairKey: exPairKey, exCompletedAdd: exCompletedAdd, exCompletedCount: exCompletedCount, exTotal: exTotal, exAllDone: exAllDone, exHomesDone: exHomesDone, exCompletedText: exCompletedText, exMiniScore: exMiniScore, exKeepFinished: exKeepFinished, exFinishedView: exFinishedView, exTried: exTried, exBuilt: exBuilt, exCounterText: exCounterText, exBoardText: exBoardText, midiToHz: midiToHz, isBlack: isBlack, pianoVoice: pianoVoice, pianoBus: pianoBus, PIANO_OSC_PER_NOTE: PIANO_OSC_PER_NOTE };
     return;
   }
   // ---- the page ---------------------------------------------------------------------------------------------------------------------------------------
+  var row; while ((row = document.querySelector(".wrap template"))) { if ((row.getAttribute("data-when") === "chosen") === COUNTED) row.replaceWith(row.content); else row.remove(); }          // the rows of this rule
+  document.querySelector(".wrap").classList.toggle("one", !COUNTED); if (!COUNTED) document.getElementById("chips").remove();
   var schedule = function (fn, ms) { return (window.__schedule || setTimeout)(fn, ms); };                 // an injected scheduler for tests; the page's own is setTimeout
-  var scaleId = SCALES[0], completed = {}, kept = {}, state = null, timers = [];                                       // state null = nothing started yet ("Pick a tonic (home note).")
+  var rng = function () { return (window.__earRandom || Math.random)(); };                                   // an injected random source for tests
+  var tonic = 0, scaleId = SCALES[0], level = EX_DEFAULT_LEVEL, scores = exEmptyScores(), completed = {}, kept = {}, state = null, timers = [];          // state null = nothing started yet
   // ==== scale view BEGIN (2026-11-17-2003) =========================================================================================================
   // The SAME block is in scale_player.html and in the five scale exercise widgets (scale_build_major / _natural_minor / _modes_and_minor / _other_scales and scale_ear_build_the_scale; a test pins them identical): the piano strip (C4..C6) and the treble staff. A note given to drawStaff may be `hidden` (not drawn: the exercise has not found it yet) or `ghost` (drawn dashed: the exercise shows what was missed); the player never sets either.
   // base() (1216): the empty treble staff in `staff`: clears it, draws the five lines and the clef (geometry: ST, yOf); returns nothing. drawStaff and signature() start from it.
@@ -649,12 +682,12 @@
     nameIt(staff, "staff-name", "Treble staff: " + notes.filter(function (n) { return !n.hidden; }).map(noteWords).join(", "));
   }
   // ==== scale view END ============================================================================================================================
-  // the keys of the strip are the answer buttons (idle until a tonic is picked and again once the build has ended)
+  // the keys of the strip are the answer buttons (idle until a build has started and again once it has ended)
   var keyEls = Object.keys(keys);
   function tap(mm) {
     if (!state) return;
     var r = exTap(state, mm); if (r.event === "ignored") return;
-    state = r.state; if (r.event === "built") { completed = exCompletedAdd(completed, state.tonic, state.scale); kept = exKeepFinished(kept, state); }
+    state = r.state; if (COUNTED && r.first) scores = exTried(scores, level); if (r.event === "built") { if (COUNTED) scores = exBuilt(scores, level); completed = exCompletedAdd(completed, state.tonic, state.scale); kept = exKeepFinished(kept, state); }
     stopTimers(); render(exAnnounce(state, r.event)); sound([{ midi: mm, when: 0 }]);
   }
   keyEls.forEach(function (k) {
@@ -676,40 +709,47 @@
     svg.removeAttribute("aria-label");
   }
   var slots = [];
-  // 2026-11-19-0994 - what a flag turns off is not made at all (an empty element would still hold a gap): no counter span beside Reset, no W W H row between the staff and the letters. The room of the rows that stay is reserved by their own CSS, so the page has one height in every state.
-  if (!COUNT_WRONG_TAPS && $("wrongs")) $("wrongs").parentNode.removeChild($("wrongs"));
-  if (!SHOW_STEP_CHIPS && $("chips")) $("chips").parentNode.removeChild($("chips"));
+  /** What only the counted exercise shows: the choice, the level, the scores. */
+  function showChoice() {
+    for (var i = 0; i < 12; i++) $("tonic").options[i].textContent = tonicName(i, scaleId);
+    $("tonic").value = String(tonic); $("scale").value = scaleId;
+    EX_LEVELS.forEach(function (l) { $("level-" + l).setAttribute("aria-pressed", l === level ? "true" : "false"); });
+    $("counter").textContent = exCounterText(scores, level);
+    var board = $("board"), parts = exBoardText(scores); board.textContent = "";
+    parts.forEach(function (p, idx) { var n = document.createElement(EX_LEVELS[idx] === level ? "b" : "span"); n.textContent = p; board.appendChild(n); if (idx < parts.length - 1) board.appendChild(document.createTextNode(" · ")); });
+    board.setAttribute("aria-label", "Score of each level: " + parts.join(", "));
+  }
   function render(announce) {
-    var building = !!state && state.phase === "building", done = !!state && !building;
+    var building = !!state && state.phase === "building", done = !!state && !building, chips = $("chips"), letters = $("letters");
     var k, g, ts, j;
     for (k in keys) { g = keys[k]; ts = g.querySelectorAll("text"); for (j = 0; j < ts.length; j++) g.removeChild(ts[j]); g.setAttribute("class", "key " + (isBlack(+k) ? "black" : "white") + (building ? "" : " idle")); }
-    var chips = $("chips"), letters = $("letters"); if (chips) chips.textContent = ""; letters.textContent = "";
+    if (chips) chips.textContent = ""; letters.textContent = "";
     if (!state) { drawStaff([], []); nameIt(staff, "staff-name", "Treble staff"); }
     else {
       var last = state.notes.length - 1;
       keys[state.notes[0]].classList.add("lit", "tonic");
-      state.found.forEach(function (mm) { keys[mm].classList.add("lit"); mark(mm, "\u2713"); });
-      state.wrong.forEach(function (mm) { keys[mm].classList.add("wrong"); mark(mm, "\u00D7"); });
+      state.found.forEach(function (mm) { keys[mm].classList.add("lit"); mark(mm, "✓"); });
+      state.wrong.forEach(function (mm) { keys[mm].classList.add("wrong"); mark(mm, "×"); });
       if (done) { keys[state.notes[last]].classList.add("lit", "tonic"); exTargets(state).forEach(function (mm) { if (state.found.indexOf(mm) < 0) keys[mm].classList.add("reveal"); }); }
       if (soundingIndex >= 0 && keys[state.notes[soundingIndex]]) keys[state.notes[soundingIndex]].classList.add("sounding");
       drawStaff(exStaffNotes(state), state.notes);
       if (done) {
-        if (chips) recipeOf(state.scale, "up").forEach(function (c) { var s = document.createElement("span"); s.className = "chip " + (c === "W" ? "w" : c === "H" ? "h" : "t"); s.setAttribute("role", "listitem"); s.setAttribute("aria-description", c === "W" ? "whole step: 2 half steps" : c === "H" ? "half step: 1 half step" : "3 half steps"); s.textContent = c; chips.appendChild(s); });
-        spellScale(state.tonic, state.scale, "up").forEach(function (n, idx) { var b = document.createElement("span"); b.className = "letter" + (idx === 0 ? " tonic" : "") + (idx === soundingIndex ? " sounding" : ""); b.setAttribute("role", "listitem"); b.setAttribute("aria-label", noteWords(n)); b.textContent = noteName(n); letters.appendChild(b); });
+        if (chips) recipeOf(scaleId, "up").forEach(function (c) { var s = document.createElement("span"); s.className = "chip " + (c === "W" ? "w" : c === "H" ? "h" : "t"); s.setAttribute("role", "listitem"); s.setAttribute("aria-description", c === "W" ? "whole step: 2 half steps" : c === "H" ? "half step: 1 half step" : "3 half steps"); s.textContent = c; chips.appendChild(s); });
+        spellScale(tonic, scaleId, "up").forEach(function (n, idx) { var b = document.createElement("span"); b.className = "letter" + (idx === 0 ? " tonic" : "") + (idx === soundingIndex ? " sounding" : ""); b.setAttribute("role", "listitem"); b.setAttribute("aria-label", noteWords(n)); b.textContent = noteName(n); letters.appendChild(b); });
       }
     }
     $("prompt").textContent = exPrompt(state); $("hint").textContent = exHint(state);
     $("play").disabled = !done;
-    if ($("wrongs")) $("wrongs").textContent = exWrongText(state);
     $("completed").textContent = exCompletedText(completed, SCALES);
     exHomesDone(completed, scaleId).forEach(function (d, t) {
-      var c = slots[t], cur = !!state && state.tonic === t, made = d ? scaleId + ":" + t : "";
+      var c = slots[t], cur = !!state && state.tonic === t && state.scale === scaleId, made = d ? scaleId + ":" + t : "";
       c.b.setAttribute("class", "slot" + (d ? " done" : "") + (cur ? " current" : ""));
       c.nm.textContent = d ? scaleTitle(t, scaleId) : tonicName(t, scaleId);
       c.sr.textContent = scaleWords(t, scaleId) + (d ? ", completed: " + exMiniScore(t, scaleId).notes.map(noteWords).join(", ") : "");
       if (c.made !== made) { while (c.svg.firstChild) c.svg.removeChild(c.svg.firstChild); if (d) drawMini(c.svg, t, scaleId); c.made = made; }          // drawn once per (scale, tonic)
       if (cur) c.b.setAttribute("aria-current", "true"); else c.b.removeAttribute("aria-current");
     });
+    if (COUNTED) showChoice();
     if (announce !== undefined) $("sr").textContent = announce;
   }
   // ---- sound: the piano voice (the block above, the same as the other gadgets) ------------------------------------------------------------------------------
@@ -722,24 +762,36 @@
     stopTimers(); sound(plan);
     plan.forEach(function (n) { timers.push(schedule(function () { soundingIndex = n.index; render(); }, Math.round(n.when * 1000))); });
     timers.push(schedule(function () { soundingIndex = -1; render(); }, Math.round(plan[plan.length - 1].when * 1000 + NOTE_LEN * 1000)));
-    $("sr").textContent = "Playing " + scaleWords(state.tonic, state.scale) + ".";
+    $("sr").textContent = "Playing " + scaleWords(tonic, scaleId) + ".";
   }
   // ---- the controls -------------------------------------------------------------------------------------------------------------------------------------------------------------
-  // the twelve tonics of the shelf are the chooser: a tap on the slot of a key that is not completed (the current one, a failed one, a new one) starts a FRESH build of that key at once. 2026-11-19-0955: a tap on the slot of a COMPLETED key SHOWS its finished scale in the main staff, as at the end of its build (exFinishedView: the kept finished state); it starts nothing and the count does not change; a second tap on it (its scale is already on screen) does nothing; a build under way, or a failed screen, is put down for it.
-  function start(t) { stopTimers(); state = exStart(t, scaleId); render(exAnnounce(state, "start")); }
-  function pick(t) { var v = exFinishedView(kept, t, scaleId); if (!v) { start(t); return; } if (v === state) return; stopTimers(); state = v; render(exAnnounce(v, "show")); }
-  // the slots are made ONCE; the render only changes their class, texts and mini scores. A slot names itself through a hidden text (aria-labelledby): no aria-label, no title.
+  function fresh(announce) { stopTimers(); state = exStart(tonic, scaleId, level); render(announce === false ? undefined : exAnnounce(state, "start")); }
+  $("play").addEventListener("click", function () { play(); });
+  $("reset").addEventListener("click", function () { scores = exEmptyScores(); completed = {}; kept = {}; if (!COUNTED) { stopTimers(); state = null; } render(COUNTED ? "Score cleared." : "Count cleared. Pick a tonic."); });          // without a count the build on screen goes too
+  if (COUNTED) {
+    for (var pc = 0; pc < 12; pc++) { var o = document.createElement("option"); o.value = String(pc); $("tonic").appendChild(o); }
+    SCALES.forEach(function (id) { var op = document.createElement("option"); op.value = id; op.textContent = scScale(id).name; $("scale").appendChild(op); });
+    if (SCALES.length < 2) { $("scale").style.display = "none"; $("scale-label").style.display = "none"; }
+    $("tonic").addEventListener("change", function () { tonic = +$("tonic").value; fresh(); });
+    $("scale").addEventListener("change", function () { scaleId = $("scale").value; fresh(); });
+    $("random").addEventListener("click", function () { var r = exRandom(SCALES, rng, { tonic: tonic, scale: scaleId }); tonic = r.tonic; scaleId = r.scale; fresh(); });
+    $("again").addEventListener("click", function () { fresh(); });
+    EX_LEVELS.forEach(function (l) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "level-" + l; b.textContent = exLevelName(l); b.setAttribute("aria-description", exLevelName(l) + ": " + EX_ATTEMPTS[l] + (EX_ATTEMPTS[l] === 1 ? " wrong tap" : " wrong taps") + " allowed");
+      b.addEventListener("click", function () { if (l === level) return; level = l; fresh(); });         // a new level starts a fresh exercise; each level keeps its own score
+      $("levels").appendChild(b);
+    });
+  }
+  // the shelf: the twelve tonics of the scale chosen. A tap on a slot starts that tonic, EXCEPT a slot of a COMPLETED tonic of the scale chosen (2026-11-19-0955): that SHOWS its finished scale in the main staff, as at the end of its build (exFinishedView: the kept finished state), starts nothing and leaves the scores and the count alone; a second tap on it does nothing; a build under way, or a failed screen, is put down for it. The slots are made ONCE and the render only changes their class, texts and mini scores. A slot names itself through a hidden text (aria-labelledby): no aria-label, no title.
   for (var ht = 0; ht < 12; ht++) (function (t) {
     var b = document.createElement("button"); b.type = "button"; b.className = "slot"; b.setAttribute("aria-labelledby", "slot-name-" + t);
     var svg = el("svg", { "class": "mini", "aria-hidden": "true" }, b), nm = document.createElement("span"), sr = document.createElement("span");
     nm.className = "nm"; nm.setAttribute("aria-hidden", "true"); sr.className = "sr"; sr.id = "slot-name-" + t; b.appendChild(nm); b.appendChild(sr);
-    b.addEventListener("click", function () { pick(t); }); $("shelf").appendChild(b); slots.push({ b: b, svg: svg, nm: nm, sr: sr, made: "" });
+    b.addEventListener("click", function () { var v = exFinishedView(kept, t, scaleId); tonic = t; if (!v) { fresh(); return; } if (v === state) return; stopTimers(); state = v; render(exAnnounce(v, "show")); }); $("shelf").appendChild(b); slots.push({ b: b, svg: svg, nm: nm, sr: sr, made: "" });
   })(ht);
-  $("play").addEventListener("click", function () { play(); });
-  $("reset").addEventListener("click", function () { stopTimers(); completed = {}; kept = {}; state = null; render("Count cleared. Pick a tonic."); });         // clears the count and the build on screen
-  render();
+  if (COUNTED) fresh(false); else render();
   if (MENU) {
-    $("sr").parentNode.insertAdjacentHTML("afterbegin", '<div class="row">Use case <select id="use" style="max-width: 100%"><option value="scale=major">Major</option><option value="scale=natural_minor">Natural minor</option></select></div>');
+    $("sr").parentNode.insertAdjacentHTML("afterbegin", '<div class="row">Use case <select id="use" style="max-width: 100%"><option value="scale=major">Major</option><option value="scale=natural_minor">Natural minor</option><option value="scales=modes_and_minor">Modes and minor scales</option><option value="scales=other">Pentatonic, blues, other</option><option value="scales=common">Common scales</option><option value="scales=all">All 17 scales</option></select></div>');
     var useMenu = $("use"); useMenu.value = (/\w+=\w+/.exec(HASH) || [useMenu.value])[0];
     useMenu.onchange = function () { stopTimers(); if (ctx) ctx.close(); fitStaff = function () {}; $("sr").parentNode.replaceWith(MENU); run("#" + useMenu.value + "&menu"); };
   }
