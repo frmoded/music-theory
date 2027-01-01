@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Play and reorder a progression</title>
+<title>A progression on the wheel</title>
 <style>
   /* The look of the Scales hub player (scale_player.html): the same palette, controls row, piano strip, staff and chips. No margin, no padding, no fixed height: the page is exactly its content. Nothing changes when the pointer rests on anything: a control looks pressable by its shape and its pointer cursor. */
   :root { --paper: #FDFCFA; --ink: #2B2B2B; --muted: #555555; --axis: #666666; --highlight: #F8C54B; --accent: #D72027; --chip: #F2F2EC; --wrong: #D72027; }
@@ -102,25 +102,119 @@
   .arrow.other { stroke-dasharray: 5 4; }
   .arrow.last { stroke-width: 3.6; }
   .arrowhead { fill: var(--ink); stroke: none; }
-  #chords { min-height: 17px; }
-  @media (max-width: 420px) { #chords { min-height: 17px; } }
+  html[data-mode="jobs"] #chords { min-height: 51px; }
+  @media (max-width: 420px) { html[data-mode="jobs"] #chords { min-height: 85px; } }
+  html[data-mode="play_and_reorder"] #chords { min-height: 17px; }
+  @media (max-width: 420px) { html[data-mode="play_and_reorder"] #chords { min-height: 17px; } }
+  html[data-mode="free"] .seg { cursor: default; }
 </style>
 </head>
 <body>
+<script data-settings-panel>/* 1346: only with `dev` in the line */
+(function () {
+  var PAGE = "chord_progressions/resources/html/progression_wheel.html", SETTINGS = [["mode","one","on_the_wheel",["on_the_wheel","jobs","play_and_reorder","cadences","free"]]];
+  if (location.hash.search(/[#&]dev(?=&|$)/) < 0) return;
+  var line = location.hash.slice(1).split("&").filter(function (x) { return x && x !== "dev"; }), known = Object.keys(window), open = false, last = "", sounds = [], head = "", rest = "", down = false, due = false, copied = false;
+  // in a note the frame is sandboxed: it can neither change its address nor load again. So the page's own source is kept (as text, before any of it runs) and written into the frame anew, with the line in place of location.hash
+  document.write('<plaintext id="dev-source" hidden>');
+  document.addEventListener("DOMContentLoaded", function () { rest = document.getElementById("dev-source").textContent; head = document.head.outerHTML; start(); });
+  ["AudioContext", "webkitAudioContext"].forEach(function (name) { var Real = window[name]; if (Real) window[name] = function (o) { var c = new Real(o); sounds.push(c); return c; }; });
+  function start() {
+    var panel = document.getElementById("dev-panel"); if (panel) open = panel.open;
+    if (due) { var at = document.activeElement && document.activeElement.getAttribute("data-setting"); if (at) last = at; } due = down = false;
+    sounds.splice(0).forEach(function (c) { if (c.state !== "closed") c.close(); });
+    var i; for (i = setTimeout(function () {}, 0); i > 0; i--) clearTimeout(i); for (i = requestAnimationFrame(function () {}); i > 0; i--) cancelAnimationFrame(i);
+    Object.keys(window).forEach(function (k) { if (known.indexOf(k) < 0) try { delete window[k]; } catch (e) { /* it stays */ } });
+    var hash = JSON.stringify(line.length ? "#" + line.join("&") : "").replace(/</g, "\\u003c");
+    document.open(); document.write("<!DOCTYPE html>\n<html lang=\"en\">\n" + head + "\n<body>\n" + rest.split("location.hash").join(hash)); document.close(); build();
+  }
+  function make(tag, words, up) { var e = document.createElement(tag); if (words) e.textContent = words; if (up) up.appendChild(e); return e; }
+  function words() { return PAGE + (line.length ? "#" + line.join("&") : ""); }
+  function nameOf(part) { return part.split("=")[0]; }
+  function valueOf(name) { var p = line.filter(function (x) { return nameOf(x) === name; })[0]; if (p === undefined) return null; p = p.indexOf("=") < 0 ? "" : p.slice(p.indexOf("=") + 1); try { return decodeURIComponent(p); } catch (e) { return p; } }
+  function set(name, v) {
+    var part = v === true ? name : v === null || !v.trim() ? null : name + "=" + v.trim().replace(/[%#&"<>\x60]|[^\x21-\x7e]+/g, encodeURIComponent), i = line.map(nameOf).indexOf(name);
+    if (i < 0) { if (part) line.push(part); } else if (part) line[i] = part; else line.splice(i, 1);
+    last = name; copied = false; if (!down) return start(); due = true; document.querySelector("#dev-panel code").textContent = words();          // a press elsewhere ended the writing: that press comes first, then the widget starts anew
+  }
+  function control(s, box) {
+    var row = make("label", s[0] + " ", box), v = valueOf(s[0]), e;
+    if (s[1] === "one") {
+      e = make("select", "", row); make("option", s[2] ? "not set: " + s[2] : "not set", e).value = ""; s[3].concat(v && s[3].indexOf(v) < 0 ? [v] : []).forEach(function (x) { make("option", x, e).value = x; });
+    } else { e = make("input", "", row); e.type = s[1] === "on" ? "checkbox" : s[1]; if (s[1] === "number") { e.min = s[3]; e.max = s[4]; } if (s[2]) e.placeholder = s[2]; }
+    e.setAttribute("data-setting", s[0]); if (s[1] === "on") e.checked = v !== null; else e.value = v === null ? "" : v;
+    e.addEventListener("change", function () { set(s[0], s[1] === "on" ? e.checked || null : e.value); });
+    if (s[0] === last) e.focus({ preventScroll: true });
+  }
+  function build() {
+    var style = make("style", "#dev-panel { box-sizing: border-box; max-width: 100%; margin: 8px 0 0; padding: 0 4px; font: 13px/1.5 system-ui, sans-serif; color: var(--ink, CanvasText); text-align: left; } #dev-panel summary { cursor: pointer; } #dev-panel:not([open]) > :not(summary) { display: none; } #dev-panel .set { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0; } #dev-panel label { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; } #dev-panel input, #dev-panel select, #dev-panel button { font: inherit; color: inherit; background: var(--btn, Canvas); border: 1px solid var(--axis, GrayText); border-radius: 4px; padding: 2px 6px; margin: 0; min-width: 0; max-width: 100%; } #dev-panel input[type=text] { width: 150px; } #dev-panel input[type=number] { width: 64px; } #dev-panel code { display: block; margin: 0 0 6px; font: 12px/1.5 ui-monospace, monospace; overflow-wrap: anywhere; user-select: all; }", document.head);
+    var panel = make("details", "", document.body), copy, box, named = SETTINGS.map(function (s) { return s[0]; });
+    panel.id = "dev-panel"; panel.open = open; make("summary", "Settings", panel); box = make("div", "", panel); box.className = "set";
+    SETTINGS.concat(line.map(nameOf).filter(function (n, i, all) { return named.indexOf(n) < 0 && all.indexOf(n) === i; }).map(function (n) { return [n, valueOf(n) === "" ? "on" : "text", ""]; })).forEach(function (s) { control(s, box); });
+    make("code", words(), panel); copy = make("button", copied ? "Copied" : "Copy the line", panel); copy.type = "button";
+    copy.addEventListener("click", function () {
+      var field = make("textarea", "", panel), ok = false; field.value = words(); field.style.cssText = "position: fixed; opacity: 0;"; field.focus({ preventScroll: true }); field.select(); try { ok = document.execCommand("copy"); } catch (e) { /* the line is there to select */ } field.remove(); copy.focus();
+      copied = ok; copy.textContent = ok ? "Copied" : "Select the line and copy it";
+    });
+    document.addEventListener("pointerdown", function () { down = true; }, true); ["pointerup", "pointercancel"].forEach(function (type) { document.addEventListener(type, function () { down = false; if (due) setTimeout(start, 0); }, true); });
+    document.addEventListener("change", function (e) { if (e.target.id === "use" && panel.isConnected) { line = (e.target.value + "&menu").split("&").filter(Boolean); last = ""; copied = false; open = panel.open; panel.remove(); build(); } });          // the page's own menu of uses starts the widget anew by itself
+  }
+})();
+</script>
 <div class="wrap">
 <div class="fields">
+<template data-when="key">
 <span class="fld"><label for="key">Key</label><select id="key"></select></span>
+</template>
 <span class="fld"><label for="prog">Progression</label><select id="prog"></select></span>
 </div>
+<template data-when="typed">
+<div class="fields">
+<span class="fld" style="flex: 1 1 200px"><label for="own">Your own</label><input type="text" id="own" autocomplete="off" spellcheck="false" aria-describedby="how"></span>
+</div>
+<template data-when="key">
+<span id="how" class="sr">Write Roman numerals, I ii iii IV V vi or vii°, separated by spaces or dashes.</span>
+</template>
+<template data-when="free">
+<span id="how" class="sr">Write chord names, such as C, Am, E♭ or F♯m (Eb and F#m work too), separated by spaces or dashes: two to eight chords, major or minor.</span>
+</template>
+</template>
 <div class="fields">
 <span class="fld"><button type="button" id="play">Play</button><button type="button" id="stop" disabled>Stop</button></span>
+<template data-when="key">
 <span class="fld"><button type="button" id="less" class="step" aria-label="Remove the last step">−</button><button type="button" id="more" class="step" aria-label="Add a step">+</button></span>
+</template>
+<template data-when="free">
+<span class="fld"><button type="button" id="less" class="step" aria-labelledby="less-words">−</button><button type="button" id="more" class="step" aria-labelledby="more-words">+</button></span>
+</template>
+<template data-when="random">
 <span class="fld"><button type="button" id="random">Random</button></span>
+</template>
 </div>
+<template data-when="key">
 <span id="drag" class="sr">Each numbered mark is one step of the progression. Drag it to another seat of the key, or focus it and press the left or right arrow key.</span>
+</template>
+<template data-when="free">
+<span id="drag" class="sr">Each numbered mark is one step of the progression. Drag it to any seat of the wheel, a major chord on the middle ring or a minor chord on the inner ring, or focus it and press the left or right arrow key.</span>
+</template>
+<template data-when="key">
 <span id="mark-words" class="sr"></span>
 <div class="wheelbox"><svg id="wheel" role="group" aria-label="The circle of fifths: major keys on the middle ring, their relative minors on the inner ring. The numbered marks are the roots of the chords, in order."></svg></div>
+</template>
+<template data-when="free">
+<span id="less-words" class="sr">Remove the last step</span><span id="more-words" class="sr">Add a step</span><span id="wheel-words" class="sr">The circle of fifths: the major chords on the middle ring, the minor chords on the inner ring. The numbered marks are the chords, in order.</span><span id="mark-words" class="sr"></span>
+<div class="wheelbox"><svg id="wheel" role="group" aria-labelledby="wheel-words"></svg></div>
+</template>
+<template data-when="jobs">
+<div class="legend" id="legend"><span><i class="sw job-tonic"></i>tonic: home</span><span><i class="sw job-sub"></i>subdominant: the leaving</span><span><i class="sw job-dom"></i>dominant: the pull</span></div>
+</template>
 <div id="chords"></div>
+<template data-when="verdict">
+<div id="verdict"></div>
+</template>
+<template data-when="moves">
+<ol id="moves" aria-label="The moves from chord to chord"></ol>
+</template>
 <span id="sr" class="sr" role="status" aria-live="polite"></span>
 </div>
 <script>
@@ -451,54 +545,123 @@
   }
   // ==== piano voice END ===========================================================================================================================
   // ==== progression core BEGIN (2026-12-08-1128, 1130) ====================================================================================================
-  // The numerals of a major key: degree 0..6, the quality of the triad on it, and the semitones of the degree above the tonic. A chord's SEAT on the wheel: a major chord sits on the MIDDLE ring at its root (sector 7 x pitch class mod 12); a minor chord on the INNER ring under its
-  // relative major (the sector of the major key a minor third above its root); the diminished chord has no seat, so it is marked on the middle ring at its root and called "no seat".
-  var PG_NUMERALS = [
-    { id: "I", deg: 0, quality: "major" }, { id: "ii", deg: 1, quality: "minor" }, { id: "iii", deg: 2, quality: "minor" }, { id: "IV", deg: 3, quality: "major" },
-    { id: "V", deg: 4, quality: "major" }, { id: "vi", deg: 5, quality: "minor" }, { id: "vii°", deg: 6, quality: "diminished" }
-  ];
-  var PG_SPELLINGS = { "vii": 6, "viio": 6, "vii0": 6 };                       // what a keyboard without the degree sign types for vii°
-  var PG_DEGREE_STEPS = [0, 2, 4, 5, 7, 9, 11];
+  /** The chords of a key. */
+  function keyModel() {
+    var PG_MIN = 1;
+    // The numerals of a major key: degree 0..6, the quality of the triad on it, and the semitones of the degree above the tonic. A chord's SEAT on the wheel: a major chord sits on the MIDDLE ring at its root (sector 7 x pitch class mod 12); a minor chord on the INNER ring under its
+    // relative major (the sector of the major key a minor third above its root); the diminished chord has no seat, so it is marked on the middle ring at its root and called "no seat".
+    var PG_NUMERALS = [
+      { id: "I", deg: 0, quality: "major" }, { id: "ii", deg: 1, quality: "minor" }, { id: "iii", deg: 2, quality: "minor" }, { id: "IV", deg: 3, quality: "major" },
+      { id: "V", deg: 4, quality: "major" }, { id: "vi", deg: 5, quality: "minor" }, { id: "vii°", deg: 6, quality: "diminished" }
+    ];
+    var PG_SPELLINGS = { "vii": 6, "viio": 6, "vii0": 6 };                       // what a keyboard without the degree sign types for vii°
+    var PG_DEGREE_STEPS = [0, 2, 4, 5, 7, 9, 11];
+    // The six seats of a key, in the order the arrow keys walk them: the middle ring clockwise (IV, I, V), then the inner ring back (iii, vi, ii), so that the end of the walk meets its start. `off` is the seat's sector minus the key's sector.
+    var PG_SEATS = [
+      { numeral: "IV", ring: "major", off: -1 }, { numeral: "I", ring: "major", off: 0 }, { numeral: "V", ring: "major", off: 1 },
+      { numeral: "iii", ring: "minor", off: 1 }, { numeral: "vi", ring: "minor", off: 0 }, { numeral: "ii", ring: "minor", off: -1 }
+    ];
+    /** The numerals of `text` (separated by spaces or dashes), or the plain sentence that says what could not be read. */
+    function pgParse(text) {
+      var words = String(text).split(/[\s\-–—]+/).filter(function (w) { return w.length > 0; }), out = [], i, j, hit;
+      if (words.length === 0) return { ok: false, sentence: "Write at least one chord, for example ii V I." };
+      if (words.length > PG_MAX) return { ok: false, sentence: "That is more than " + PG_MAX + " chords. Try a shorter progression." };
+      for (i = 0; i < words.length; i++) {
+        hit = null;
+        for (j = 0; j < PG_NUMERALS.length; j++) if (PG_NUMERALS[j].id === words[i]) hit = PG_NUMERALS[j];
+        if (!hit && PG_SPELLINGS.hasOwnProperty(words[i])) hit = PG_NUMERALS[PG_SPELLINGS[words[i]]];
+        if (!hit) return { ok: false, sentence: "I could not read “" + words[i].slice(0, 12) + "”. Write chords as I, ii, iii, IV, V, vi or vii°, with spaces or dashes between them." };
+        out.push(hit);
+      }
+      return { ok: true, numerals: out };
+    }
+    /** One chord of the key at wheel sector `sector` (0..11, C at the top): its root's name, pitch class and seat. */
+    function pgChord(sector, numeral) {
+      var scale = ciScale(sector, false), root = scale[numeral.deg], pc = scMod(ciPc(sector) + PG_DEGREE_STEPS[numeral.deg], 12), q = numeral.quality, name = noteName(root);
+      var seat = q === "minor" ? ciSector(7 * (pc + 3)) : ciSector(7 * pc);
+      return { numeral: numeral.id, deg: numeral.deg, quality: q, pc: pc, root: name, title: name + (q === "minor" ? "m" : q === "diminished" ? "°" : ""),
+        words: name + (q === "minor" ? " minor" : q === "diminished" ? " diminished" : " major"), ring: q === "minor" ? "minor" : "major", sector: seat, hollow: q === "diminished", noSeat: q === "diminished", job: PG_JOBS[numeral.id] || "" };
+    }
+    /** The move from one chord to the next, by the roots: a root that falls a perfect fifth is the one SOLID arrow (`fifth`), every other move is dashed. */
+    function pgMove(a, b) {
+      var d = scMod(b.pc - a.pc, 12), n = scMod(b.deg - a.deg, 7), what;
+      if (n === 0) what = "the same root";
+      else if (d === 5) what = "down a fifth";
+      else if (d === 7) what = "up a fifth";
+      else if (d === 6) what = "a diminished fifth";
+      else what = n === 1 ? "up a second" : n === 2 ? "up a third" : n === 3 ? "up a fourth" : n === 4 ? "up a fifth" : n === 5 ? "up a sixth" : "down a second";
+      return { from: a.root, to: b.root, fifth: d === 5, same: n === 0, what: what, text: a.root + " to " + b.root + ": " + what };
+    }
+    /** The seat (an index of PG_SEATS) of the key at sector `key` that the wheel's ring and sector are, or -1 when that place is not one of the key's six seats. */
+    function pgSeatAt(key, ring, sector) {
+      var off = scMod(sector - key + 6, 12) - 6, i;
+      for (i = 0; i < PG_SEATS.length; i++) if (PG_SEATS[i].ring === ring && PG_SEATS[i].off === off) return i;
+      return -1;
+    }
+    /** The seat a numeral sits on, or -1 for vii° (it has none). */
+    function pgSeatOf(numeralId) { var i; for (i = 0; i < PG_SEATS.length; i++) if (PG_SEATS[i].numeral === numeralId) return i; return -1; }
+    /** The numeral (an entry of PG_NUMERALS) a seat plays. */
+    function pgNumeralOfSeat(seat) { var i; for (i = 0; i < PG_NUMERALS.length; i++) if (PG_NUMERALS[i].id === PG_SEATS[seat].numeral) return PG_NUMERALS[i]; return null; }
+    /** The seat the right arrow (dir 1) or the left arrow (dir -1) leads to from `seat`; from vii° (seat -1) the right arrow leads to the first seat and the left to the last. */
+    function pgNeighbour(seat, dir) { return seat < 0 ? (dir > 0 ? 0 : PG_SEATS.length - 1) : scMod(seat + dir, PG_SEATS.length); }
+    return { PG_NUMERALS: PG_NUMERALS, PG_SEATS: PG_SEATS, PG_MIN: PG_MIN, pgParse: pgParse, pgChord: pgChord, pgMove: pgMove, pgSeatAt: pgSeatAt, pgSeatOf: pgSeatOf, pgNumeralOfSeat: pgNumeralOfSeat, pgNeighbour: pgNeighbour };
+  }
+  /** The free chords: no key. */
+  function freeModel() {
+    // 2026-12-10-1139: THE FREE MODEL (only the page whose CFG says "scope": "free"). No key: every one of the wheel's 24 seats is a chord, named as the wheel names it (C, Am, E♭, F♯m ...): the 12 middle seats the major chords, the 12 inner seats the minor
+    // chords. A "numeral" of this model is a seat, { id, ring, sector }; the walk of the arrow keys is the middle ring clockwise from C, then the inner ring back from Dm to Am, so that its end meets its start. Diminished and augmented chords have no
+    // seat on the wheel, so this page does not offer them. The key model's names (PG_NUMERALS, pgParse, pgChord, pgSeatAt ...) are kept, so the page below is the same text for both models.
+    var PG_SEATS = [], PF_LETTER_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }, PF_ACC = { "": 0, "#": 1, "♯": 1, "b": -1, "♭": -1 }, PG_MIN = 2, k0;
+    for (k0 = 0; k0 < 12; k0++) PG_SEATS.push({ id: ciName(k0, false), numeral: ciName(k0, false), ring: "major", sector: k0 });
+    for (k0 = 11; k0 >= 0; k0--) PG_SEATS.push({ id: ciMinorName(k0, false) + "m", numeral: ciMinorName(k0, false) + "m", ring: "minor", sector: k0 });
+    var PG_NUMERALS = PG_SEATS;
+    /** The seat (an index of PG_SEATS) a chord symbol names: a capital letter, an optional sharp or flat (♯ # ♭ b), and "m" for minor; -1 for anything else (a seventh, a diminished or augmented chord, a lower-case letter). */
+    function pfSeatOfSymbol(sym) {
+      var m = /^([A-G])([#♯b♭]?)(m?)$/.exec(String(sym)), pc, i;
+      if (!m) return -1;
+      pc = scMod(PF_LETTER_PC[m[1]] + PF_ACC[m[2]], 12);
+      for (i = 0; i < PG_SEATS.length; i++) if (PG_SEATS[i].ring === (m[3] ? "minor" : "major") && pgChord(0, PG_SEATS[i]).pc === pc) return i;
+      return -1;
+    }
+    /** The chords of `text` (chord symbols separated by spaces or dashes), or the plain sentence that says what could not be read. */
+    function pgParse(text) {
+      var words = String(text).split(/[\s\-–—]+/).filter(function (w) { return w.length > 0; }), out = [], i, seat;
+      if (words.length < PG_MIN) return { ok: false, sentence: "Write at least two chords, for example C Am F G." };
+      if (words.length > PG_MAX) return { ok: false, sentence: "That is more than " + PG_MAX + " chords. Try a shorter progression." };
+      for (i = 0; i < words.length; i++) {
+        seat = pfSeatOfSymbol(words[i]);
+        if (seat < 0 && /^[A-G][#♯b♭]?(dim|°|o|aug|\+)$/.test(words[i])) return { ok: false, sentence: "“" + words[i].slice(0, 12) + "” has no seat on the wheel: the wheel holds major and minor chords, so diminished and augmented chords are not offered here." };
+        if (seat < 0) return { ok: false, sentence: "I could not read “" + words[i].slice(0, 12) + "”. Write chord names such as C, Am, E♭ or F♯m (Eb and F#m work too), with spaces or dashes between them." };
+        out.push(PG_SEATS[seat]);
+      }
+      return { ok: true, numerals: out };
+    }
+    /** The chord of a seat (the first argument, the key, is not used: there is none): its root's name and pitch class, its ring and sector. `deg` is the root's letter (0 = C), so the moves count letters as the key model does. */
+    function pgChord(sector, seat) {
+      var minor = seat.ring === "minor", root = minor ? ciMinorTonic(seat.sector, false) : ciTonic(seat.sector, false), name = noteName(root);
+      return { numeral: seat.id, deg: root.l, quality: minor ? "minor" : "major", pc: minor ? ciMinorPc(seat.sector) : ciPc(seat.sector), root: name, title: seat.id,
+        words: (minor ? ciMinorWords(seat.sector, false) : ciWords(seat.sector, false)) + (minor ? " minor" : " major"), ring: seat.ring, sector: seat.sector, hollow: false, noSeat: false, job: "" };
+    }
+    /** The move from one chord to the next, by the roots, in half steps; a root that falls a perfect fifth is `fifth`. `same`: the same chord (no arrow is drawn). */
+    function pgMove(a, b) {
+      var d = scMod(b.pc - a.pc, 12), WHAT = ["the same root", "up a half step", "up a whole step", "up a minor third", "up a major third", "down a fifth", "a tritone", "up a fifth", "down a major third", "down a minor third", "down a whole step", "down a half step"];
+      var what = a.title === b.title ? "the same chord" : WHAT[d];
+      return { from: a.title, to: b.title, fifth: d === 5, same: a.title === b.title, what: what, text: a.title + " to " + b.title + ": " + what };
+    }
+    /** The seat (an index of PG_SEATS) at the wheel's ring and sector: every one of the 24 is a seat. */
+    function pgSeatAt(key, ring, sector) { return ring === "major" ? scMod(sector, 12) : 23 - scMod(sector, 12); }
+    function pgSeatOf(id) { var i; for (i = 0; i < PG_SEATS.length; i++) if (PG_SEATS[i].id === id) return i; return -1; }
+    function pgNumeralOfSeat(seat) { return PG_SEATS[seat]; }
+    /** The seat the right arrow (dir 1) or the left arrow (dir -1) leads to: the walk of all 24 comes round. */
+    function pgNeighbour(seat, dir) { return scMod(seat + dir, PG_SEATS.length); }
+    return { PG_NUMERALS: PG_NUMERALS, PG_SEATS: PG_SEATS, PG_MIN: PG_MIN, pgParse: pgParse, pgChord: pgChord, pgMove: pgMove, pgSeatAt: pgSeatAt, pgSeatOf: pgSeatOf, pgNumeralOfSeat: pgNumeralOfSeat, pgNeighbour: pgNeighbour };
+  }
+  var PG_NUMERALS, PG_SEATS, PG_MIN, pgParse, pgChord, pgMove, pgSeatAt, pgSeatOf, pgNumeralOfSeat, pgNeighbour;
+  function useModel(m) { PG_NUMERALS = m.PG_NUMERALS; PG_SEATS = m.PG_SEATS; PG_MIN = m.PG_MIN; pgParse = m.pgParse; pgChord = m.pgChord; pgMove = m.pgMove; pgSeatAt = m.pgSeatAt; pgSeatOf = m.pgSeatOf; pgNumeralOfSeat = m.pgNumeralOfSeat; pgNeighbour = m.pgNeighbour; }
   var PG_MAX = 8;
   var PG_CHORD_SECONDS = 1.1, PG_CHORD_LEN = 1.0;
-  // The six seats of a key, in the order the arrow keys walk them: the middle ring clockwise (IV, I, V), then the inner ring back (iii, vi, ii), so that the end of the walk meets its start. `off` is the seat's sector minus the key's sector.
-  var PG_SEATS = [
-    { numeral: "IV", ring: "major", off: -1 }, { numeral: "I", ring: "major", off: 0 }, { numeral: "V", ring: "major", off: 1 },
-    { numeral: "iii", ring: "minor", off: 1 }, { numeral: "vi", ring: "minor", off: 0 }, { numeral: "ii", ring: "minor", off: -1 }
-  ];
   var PG_JOBS = { "I": "tonic", "vi": "tonic", "IV": "subdominant", "ii": "subdominant", "V": "dominant", "vii°": "dominant" };       // iii has no job here: it sits on the fence
-  /** The numerals of `text` (separated by spaces or dashes), or the plain sentence that says what could not be read. */
-  function pgParse(text) {
-    var words = String(text).split(/[\s\-–—]+/).filter(function (w) { return w.length > 0; }), out = [], i, j, hit;
-    if (words.length === 0) return { ok: false, sentence: "Write at least one chord, for example ii V I." };
-    if (words.length > PG_MAX) return { ok: false, sentence: "That is more than " + PG_MAX + " chords. Try a shorter progression." };
-    for (i = 0; i < words.length; i++) {
-      hit = null;
-      for (j = 0; j < PG_NUMERALS.length; j++) if (PG_NUMERALS[j].id === words[i]) hit = PG_NUMERALS[j];
-      if (!hit && PG_SPELLINGS.hasOwnProperty(words[i])) hit = PG_NUMERALS[PG_SPELLINGS[words[i]]];
-      if (!hit) return { ok: false, sentence: "I could not read “" + words[i].slice(0, 12) + "”. Write chords as I, ii, iii, IV, V, vi or vii°, with spaces or dashes between them." };
-      out.push(hit);
-    }
-    return { ok: true, numerals: out };
-  }
-  /** One chord of the key at wheel sector `sector` (0..11, C at the top): its root's name, pitch class and seat. */
-  function pgChord(sector, numeral) {
-    var scale = ciScale(sector, false), root = scale[numeral.deg], pc = scMod(ciPc(sector) + PG_DEGREE_STEPS[numeral.deg], 12), q = numeral.quality, name = noteName(root);
-    var seat = q === "minor" ? ciSector(7 * (pc + 3)) : ciSector(7 * pc);
-    return { numeral: numeral.id, deg: numeral.deg, quality: q, pc: pc, root: name, title: name + (q === "minor" ? "m" : q === "diminished" ? "°" : ""),
-      words: name + (q === "minor" ? " minor" : q === "diminished" ? " diminished" : " major"), ring: q === "minor" ? "minor" : "major", sector: seat, hollow: q === "diminished", noSeat: q === "diminished", job: PG_JOBS[numeral.id] || "" };
-  }
   function pgChords(sector, numerals) { return numerals.map(function (n) { return pgChord(sector, n); }); }
-  /** The move from one chord to the next, by the roots: a root that falls a perfect fifth is the one SOLID arrow (`fifth`), every other move is dashed. */
-  function pgMove(a, b) {
-    var d = scMod(b.pc - a.pc, 12), n = scMod(b.deg - a.deg, 7), what;
-    if (n === 0) what = "the same root";
-    else if (d === 5) what = "down a fifth";
-    else if (d === 7) what = "up a fifth";
-    else if (d === 6) what = "a diminished fifth";
-    else what = n === 1 ? "up a second" : n === 2 ? "up a third" : n === 3 ? "up a fourth" : n === 4 ? "up a fifth" : n === 5 ? "up a sixth" : "down a second";
-    return { from: a.root, to: b.root, fifth: d === 5, same: n === 0, what: what, text: a.root + " to " + b.root + ": " + what };
-  }
   function pgMoves(chords) { var out = [], i; for (i = 0; i + 1 < chords.length; i++) out.push(pgMove(chords[i], chords[i + 1])); return out; }
   /** The chords as notes to play, as { midi, when } (seconds): each chord's root in G3..F4 with its third and fifth above it, all together. */
   function pgPlan(chords) {
@@ -517,18 +680,6 @@
     if (k === 0) return "No move falls a fifth: not a walk round the wheel.";
     return k + " of " + n + " moves fall a fifth, so this is not a walk round the wheel.";
   }
-  /** The seat (an index of PG_SEATS) of the key at sector `key` that the wheel's ring and sector are, or -1 when that place is not one of the key's six seats. */
-  function pgSeatAt(key, ring, sector) {
-    var off = scMod(sector - key + 6, 12) - 6, i;
-    for (i = 0; i < PG_SEATS.length; i++) if (PG_SEATS[i].ring === ring && PG_SEATS[i].off === off) return i;
-    return -1;
-  }
-  /** The seat a numeral sits on, or -1 for vii° (it has none). */
-  function pgSeatOf(numeralId) { var i; for (i = 0; i < PG_SEATS.length; i++) if (PG_SEATS[i].numeral === numeralId) return i; return -1; }
-  /** The numeral (an entry of PG_NUMERALS) a seat plays. */
-  function pgNumeralOfSeat(seat) { var i; for (i = 0; i < PG_NUMERALS.length; i++) if (PG_NUMERALS[i].id === PG_SEATS[seat].numeral) return PG_NUMERALS[i]; return null; }
-  /** The seat the right arrow (dir 1) or the left arrow (dir -1) leads to from `seat`; from vii° (seat -1) the right arrow leads to the first seat and the left to the last. */
-  function pgNeighbour(seat, dir) { return seat < 0 ? (dir > 0 ? 0 : PG_SEATS.length - 1) : scMod(seat + dir, PG_SEATS.length); }
   /** The sentence that names how a progression ends, from its numerals' ids. */
   function pgCadence(ids) {
     var n = ids.length, a = ids[n - 2], b = ids[n - 1];
@@ -540,13 +691,21 @@
     return "It ends " + a + " to " + b + ": not one of the four cadences here.";
   }
   // ==== progression core END =====================================================================================================================
-  if (typeof document === "undefined") {           // node test harness
-    module.exports = { PG_NUMERALS: PG_NUMERALS, PG_SEATS: PG_SEATS, PG_JOBS: PG_JOBS, PG_MAX: PG_MAX, pgParse: pgParse, pgChord: pgChord, pgChords: pgChords, pgMove: pgMove, pgMoves: pgMoves, pgPlan: pgPlan, pgVerdict: pgVerdict,
-      pgSeatAt: pgSeatAt, pgSeatOf: pgSeatOf, pgNumeralOfSeat: pgNumeralOfSeat, pgNeighbour: pgNeighbour, pgCadence: pgCadence, ciName: ciName, ciMinorName: ciMinorName, ciPc: ciPc, noteName: noteName, midiToHz: midiToHz };
-    return;
-  }
+  if (typeof document === "undefined") { module.exports = { keyModel: keyModel, freeModel: freeModel, useModel: useModel, pgChords: pgChords, pgMoves: pgMoves, pgPlan: pgPlan, pgVerdict: pgVerdict, pgCadence: pgCadence }; return; }          // node test harness
   // ---- the page ---------------------------------------------------------------------------------------------------------------------------------------
-  var CFG = {"start":"I-V-vi-IV","typed":false,"arrows":"plain","moves":false,"verdict":"none","jobs":false,"lastHeavy":false,"chordsLine":"names","presets":[{"id":"I-V-vi-IV","text":"I V vi IV","label":"I V vi IV"},{"id":"vi-IV-I-V","text":"vi IV I V","label":"vi IV I V"},{"id":"I-vi-IV-V","text":"I vi IV V","label":"I vi IV V"}],"random":true};                                                                       // this page's choices; every other line of the script is the same in the four progression gadgets
+  // 1356: what the embed line asks for (#mode=cadences): the rows, the first progression and the words of each mode. Every other line of the script is the same in all of them.
+  var MODES = {
+    on_the_wheel: {"title":"A progression on the wheel","start":"ii-V-I","typed":true,"arrows":"fifths","moves":true,"verdict":"fifths","jobs":false,"lastHeavy":false,"chordsLine":"full","presets":[{"id":"ii-V-I","text":"ii V I","label":"ii V I"},{"id":"I-IV-V-I","text":"I IV V I","label":"I IV V I"},{"id":"I-vi-IV-V","text":"I vi IV V","label":"I vi IV V"},{"id":"I-V-vi-IV","text":"I V vi IV","label":"I V vi IV"},{"id":"circle","text":"I IV vii° iii vi ii V I","label":"the circle progression"}]},
+    jobs: {"title":"The jobs of the chords on the wheel","start":"I-IV-V-I","typed":false,"arrows":"fifths","moves":true,"verdict":"fifths","jobs":true,"lastHeavy":false,"chordsLine":"full","presets":[{"id":"I-IV-V-I","text":"I IV V I","label":"I IV V I"},{"id":"I-ii-V-I","text":"I ii V I","label":"I ii V I"},{"id":"I-vi-IV-V","text":"I vi IV V","label":"I vi IV V"}]},
+    play_and_reorder: {"title":"Play and reorder a progression","start":"I-V-vi-IV","typed":false,"arrows":"plain","moves":false,"verdict":"none","jobs":false,"lastHeavy":false,"chordsLine":"names","presets":[{"id":"I-V-vi-IV","text":"I V vi IV","label":"I V vi IV"},{"id":"vi-IV-I-V","text":"vi IV I V","label":"vi IV I V"},{"id":"I-vi-IV-V","text":"I vi IV V","label":"I vi IV V"}],"random":true},
+    cadences: {"title":"Four ways to end a progression","start":"I-IV-V-I","typed":false,"arrows":"plain","moves":false,"verdict":"cadence","jobs":false,"lastHeavy":true,"chordsLine":"full","presets":[{"id":"I-IV-V-I","text":"I IV V I","label":"authentic: I IV V I"},{"id":"I-V-IV-I","text":"I V IV I","label":"plagal: I V IV I"},{"id":"I-IV-V","text":"I IV V","label":"half: I IV V"},{"id":"I-IV-V-vi","text":"I IV V vi","label":"deceptive: I IV V vi"}]},
+    free: {"title":"Any chords on the wheel","scope":"free","start":"C-Am-F-G","typed":true,"arrows":"plain","moves":false,"verdict":"none","jobs":false,"lastHeavy":false,"chordsLine":"names","presets":[{"id":"C-Am-F-G","text":"C Am F G","label":"C Am F G"},{"id":"C-E♭-B♭-F","text":"C E♭ B♭ F","label":"C E♭ B♭ F"},{"id":"Am-G-F-E","text":"Am G F E","label":"Am G F E"}],"random":true}
+  };
+  var ASKED = /[#&]mode(?:=([^&]*))?(?=&|$)/.exec(location.hash), MODE = ASKED ? ASKED[1] || "" : "on_the_wheel", CFG = Object.prototype.hasOwnProperty.call(MODES, MODE) ? MODES[MODE] : null;
+  if (!CFG) { document.querySelector(".wrap").textContent = "There is no mode \"" + MODE + "\" here. Write mode=on_the_wheel, mode=jobs, mode=play_and_reorder, mode=cadences or mode=free."; return; }
+  var FREE = CFG.scope === "free", ROWS = { typed: CFG.typed, jobs: CFG.jobs, verdict: CFG.verdict !== "none", moves: CFG.moves, random: CFG.random, key: !FREE, free: FREE }, row;
+  while ((row = document.querySelector("template[data-when]"))) { if (ROWS[row.getAttribute("data-when")]) row.replaceWith(row.content); else row.remove(); }          // the rows this mode has
+  useModel(FREE ? freeModel() : keyModel()); document.querySelector("title").textContent = CFG.title; document.documentElement.setAttribute("data-mode", MODE);
   var schedule = function (fn, ms) { return (window.__schedule || setTimeout)(fn, ms); };                 // an injected scheduler for tests
   var NS = "http://www.w3.org/2000/svg";
   var $ = function (id) { return document.getElementById(id); };
@@ -647,8 +806,15 @@
   var MARK_R = 7, HIT_R = 11, MARK_RADIUS = { major: 136, minor: 65.5 }, now = -1, timers = [], ctx = null, shown = [], drag = null;
   var sector = 0, numerals = [], bad = "";                               // bad: the plain sentence when a written list cannot be read
   var wheel = $("wheel"), own = $("own"), key = $("key"), prog = $("prog"), more = $("more"), less = $("less"), k;
-  var seatNames = wheelSeatNames(wheel);                                                                       // 2026-12-17-1179: a seat's name is a hidden span it points at (aria-labelledby), never an aria-label
-  var segs = buildWheel(wheel, { counts: true, labelOf: seatNames.labelOf, outerRing: "grey", onPick: function (ring, k) { sector = k; key.value = String(k); stopSound(); draw(); } }); delete segs.aug;   // 1226: the grey ring is a picture: the page's seats are the two rings
+  if (!FREE) {
+    var seatNames = wheelSeatNames(wheel);                                                                       // 2026-12-17-1179: a seat's name is a hidden span it points at (aria-labelledby), never an aria-label
+    var segs = buildWheel(wheel, { counts: true, labelOf: seatNames.labelOf, outerRing: "grey", onPick: function (ring, k) { sector = k; key.value = String(k); stopSound(); draw(); } }); delete segs.aug;   // 1226: the grey ring is a picture: the page's seats are the two rings
+  }
+  if (FREE) {
+    var seatNames = wheelSeatNames(wheel);                                                                       // 2026-12-20-1224: the free wheel has the naming hook too: a seat's words are a hidden span it points at (aria-labelledby), as on the key wheels
+    var segs = buildWheel(wheel, { counts: true, labelOf: seatNames.labelOf, outerRing: "grey", onPick: function () {} }); delete segs.aug;   // no key to pick: a seat is no button (the marks are what moves); 1226: the grey ring is a picture
+    Object.keys(segs).forEach(function (r) { segs[r].forEach(function (g) { g.setAttribute("role", "img"); g.removeAttribute("tabindex"); }); });   // 1224: a named image, not a control and not a tab stop
+  }
   // 2026-12-16-1175: the sharps / flats counts. The wheel's own placement moves each key name outward, under this page's chord marks, so the name goes back to the middle of its seat and the count is drawn at the seat's inner edge.
   segs.major.forEach(function (g, k) {
     var n = wheelXY((WHEEL.r0 + WHEEL.r1) / 2, k * 30), c = wheelXY(WHEEL.r1 + 7, k * 30), t = g.querySelector("text.name"), ct = g.querySelector("text.count");
@@ -660,12 +826,19 @@
   var segWords = { major: [], minor: [] };
   Object.keys(segs).forEach(function (r) { segs[r].forEach(function (g, k) { segWords[r][k] = r === "major" ? ciKeyWords(k, false) + (k === 6 ? " or " + ciKeyWords(6, true) : "") : ciMinorKeyWords(k, false) + (k === 6 ? " or " + ciMinorKeyWords(6, true) : ""); }); });
   var overlay = el("g", { id: "overlay", "aria-hidden": "true", "pointer-events": "none" }, wheel), arrowLayer = el("g", { id: "arrows" }, overlay), markLayer = el("g", { id: "marks" }, wheel);
-  for (k = 0; k < 12; k++) { var o = document.createElement("option"); o.value = String(k); o.textContent = ciName(k, false) + " major"; key.appendChild(o); }
+  if (!FREE) {
+    for (k = 0; k < 12; k++) { var o = document.createElement("option"); o.value = String(k); o.textContent = ciName(k, false) + " major"; key.appendChild(o); }
+  }
   CFG.presets.forEach(function (p) { var o = document.createElement("option"); o.value = p.id; o.textContent = p.label; prog.appendChild(o); });
   var ownOption = document.createElement("option"); ownOption.value = "own"; ownOption.textContent = own ? "Your own (written below)" : "Your own"; prog.appendChild(ownOption);   // 1142: "(dragged)" only once a mark was moved (ownWords)
   function presetById(id) { return CFG.presets.filter(function (x) { return x.id === id; })[0]; }
   function presetOfText(text) { return CFG.presets.filter(function (x) { return x.text === text; })[0]; }
-  prog.value = CFG.start; numerals = pgParse(presetById(CFG.start).text).numerals; if (own) own.value = presetById(CFG.start).text; key.value = "0";
+  if (!FREE) {
+    prog.value = CFG.start; numerals = pgParse(presetById(CFG.start).text).numerals; if (own) own.value = presetById(CFG.start).text; key.value = "0";
+  }
+  if (FREE) {
+    prog.value = CFG.start; numerals = pgParse(presetById(CFG.start).text).numerals; if (own) own.value = presetById(CFG.start).text; sector = -1;          // no sector is the tonic
+  }
   function markXY(chord, visit, visits) {
     // one mark sits on its seat; two sit side by side; more than two make a small grid that grows from the seat toward the middle of its ring (every mark stays inside its own seat, up to eight on one)
     // 2026-12-10-1142 B: side by side ALONG the ring 18 apart (was 15: a mark is 7 with a 1.5 stroke, so two outlines touched and the later mark covered the edge of the earlier)
@@ -684,7 +857,12 @@
   function paintSegs(dropSeg) {
     Object.keys(segs).forEach(function (r) { segs[r].forEach(function (g, j) {
       var seat = pgSeatAt(sector, r, j), job = CFG.jobs && seat >= 0 ? PG_JOBS[PG_SEATS[seat].numeral] || "" : "", cls = "seg " + r + (r === "major" && j === sector ? " tonic" : "") + (job ? " job-" + (job === "tonic" ? "tonic" : job === "dominant" ? "dom" : "sub") : "") + (dropSeg && dropSeg.ring === r && dropSeg.sector === j ? " drop" : "");
-      g.setAttribute("class", cls); seatNames.say(g, segWords[r][j] + (job ? ", " + job : ""));
+  if (!FREE) {
+        g.setAttribute("class", cls); seatNames.say(g, segWords[r][j] + (job ? ", " + job : ""));
+  }
+  if (FREE) {
+        g.setAttribute("class", cls); seatNames.say(g, segWords[r][j]);                          // a seat is no control here: its name is its words (1224: the hook), the count words follow below
+  }
     }); });
   }
   var paintSegsBare = paintSegs;                                                                                  // 2026-12-16-1175: a middle-ring seat's label ends with the count it prints
@@ -791,7 +969,12 @@
     drag = null; paintSegs(null); clear(arrowLayer); clear(markLayer); shown = [];
     if (bad) { say("chords", bad); say("verdict", ""); if ($("moves")) $("moves").textContent = ""; $("play").disabled = true; more.disabled = true; less.disabled = true; if (announce !== undefined) $("sr").textContent = bad; return; }
     chords = pgChords(sector, numerals); moves = pgMoves(chords); pos = positions(chords, -1, null);
-    $("play").disabled = false; more.disabled = numerals.length >= PG_MAX; less.disabled = numerals.length <= 1;
+  if (!FREE) {
+      $("play").disabled = false; more.disabled = numerals.length >= PG_MAX; less.disabled = numerals.length <= 1;
+  }
+  if (FREE) {
+      $("play").disabled = false; more.disabled = numerals.length >= PG_MAX; less.disabled = numerals.length <= PG_MIN;
+  }
     drawArrows(chords, moves, pos); drawMarks(chords, pos); readout(chords, moves, ids(numerals));
     if (announce !== undefined) $("sr").textContent = announce + " " + chords.map(function (c) { return c.words; }).join(", then ") + (chords.some(function (c) { return c.noSeat; }) ? ". The diminished chord has no seat on the wheel." : ".") + " " + (CFG.verdict === "cadence" ? pgCadence(ids(numerals)) : pgVerdict(moves));
     lightNow();
@@ -862,7 +1045,9 @@
     timers.push(schedule(function () { now = -1; lightNow(); $("stop").disabled = true; timers = []; }, Math.round(((chords.length - 1) * PG_CHORD_SECONDS + PG_CHORD_LEN) * 1000)));
     $("stop").disabled = false;
   }
-  key.addEventListener("change", function () { sector = +key.value; stopSound(); draw("Key of " + ciKeyWords(sector, false) + "."); });
+  if (!FREE) {
+    key.addEventListener("change", function () { sector = +key.value; stopSound(); draw("Key of " + ciKeyWords(sector, false) + "."); });
+  }
   prog.addEventListener("change", function () {
     var p = presetById(prog.value);
     if (p) { numerals = pgParse(p.text).numerals; bad = ""; if (own) own.value = p.text; }
@@ -874,17 +1059,24 @@
     stopSound(); draw();
   });
   more.addEventListener("click", function () { if (bad || numerals.length >= PG_MAX) return; numerals.push(PG_NUMERALS[0]); edited("Step " + numerals.length + " added."); });
-  less.addEventListener("click", function () { if (bad || numerals.length <= 1) return; numerals.pop(); edited("The last step is removed."); });
-  // 2026-12-10-1137: RANDOM (only a page whose CFG says "random": true). One press replaces the progression by a new one of the SAME number of steps: each step is one of the key's seven chords, and never the chord of the step before. Silent: nothing is
-  // played, and `edited` stops a sound that is playing; the marks, the readout, the select and the announcement follow as after a drag. The source of chance is `window.__random` (a test injects one), else Math.random; a value that is no number in [0, 1) is clamped.
-  var chance = function () { var r = Number((window.__random || Math.random)()); return r >= 0 ? (r < 1 ? r : 0.999999) : 0; };
-  /** `n` numerals: the first is the floor(r x 7)th of the seven, each later one the floor(r x 6)th of the six others (the index steps over the step before), so n draws and no equal neighbours, with no loop that a poor source could keep spinning. */
-  function randomNumerals(n) {
-    var out = [], prev = -1, i, d;
-    for (i = 0; i < n; i++) { d = Math.floor(chance() * (prev < 0 ? PG_NUMERALS.length : PG_NUMERALS.length - 1)); if (prev >= 0 && d >= prev) d++; out.push(PG_NUMERALS[d]); prev = d; }
-    return out;
+  if (!FREE) {
+    less.addEventListener("click", function () { if (bad || numerals.length <= 1) return; numerals.pop(); edited("The last step is removed."); });
   }
-  $("random").addEventListener("click", function () { numerals = randomNumerals(numerals.length); edited("Random progression."); });
+  if (FREE) {
+    less.addEventListener("click", function () { if (bad || numerals.length <= PG_MIN) return; numerals.pop(); edited("The last step is removed."); });
+  }
+  if (CFG.random) {
+    // 2026-12-10-1137: RANDOM (only a page whose CFG says "random": true). One press replaces the progression by a new one of the SAME number of steps: each step is one of the key's seven chords, and never the chord of the step before. Silent: nothing is
+    // played, and `edited` stops a sound that is playing; the marks, the readout, the select and the announcement follow as after a drag. The source of chance is `window.__random` (a test injects one), else Math.random; a value that is no number in [0, 1) is clamped.
+    var chance = function () { var r = Number((window.__random || Math.random)()); return r >= 0 ? (r < 1 ? r : 0.999999) : 0; };
+    /** `n` numerals: the first is the floor(r x 7)th of the seven, each later one the floor(r x 6)th of the six others (the index steps over the step before), so n draws and no equal neighbours, with no loop that a poor source could keep spinning. */
+    function randomNumerals(n) {
+      var out = [], prev = -1, i, d;
+      for (i = 0; i < n; i++) { d = Math.floor(chance() * (prev < 0 ? PG_NUMERALS.length : PG_NUMERALS.length - 1)); if (prev >= 0 && d >= prev) d++; out.push(PG_NUMERALS[d]); prev = d; }
+      return out;
+    }
+    $("random").addEventListener("click", function () { numerals = randomNumerals(numerals.length); edited("Random progression."); });
+  }
   $("play").addEventListener("click", function () { play(); });
   $("stop").addEventListener("click", function () { stopSound(); $("sr").textContent = "Stopped."; });
   draw();
